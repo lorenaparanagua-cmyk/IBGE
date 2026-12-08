@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AProve — IBGE Recenseador (Edital nº 03/2026 | Cesgranrio)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2D52;
+      --navy-dark: #091E3A;
+      --primary: #1D5FD1;
+      --primary-hover: #174DB0;
+      --primary-soft: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --success: #10B981;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
+      --danger: #EF4444;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+      --warning: #F59E0B;
+      --warning-soft: #FFFBEB;
+      --warning-border: #FDE68A;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 45, 82, 0.05);
+      --shadow: 0 4px 12px rgba(15, 45, 82, 0.07);
+      --shadow-lg: 0 10px 28px rgba(15, 45, 82, 0.14);
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 100%);
+      color: #fff; display: grid; place-items: center;
+      font-weight: 800; font-size: 18px; letter-spacing: -0.5px;
+      box-shadow: 0 4px 10px rgba(29, 95, 209, 0.25); flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .brand-text span { display: block; font-size: 12px; color: var(--text-light); font-weight: 500; }
+
+    .nav-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted);
+      font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    }
+    .nav-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(29, 95, 209, 0.28); }
+    .nav-btn.subtle { border-color: var(--border); background: #F8FAFC; color: var(--navy); }
+    .nav-btn.subtle:hover { background: var(--primary-soft); border-color: var(--primary-border); }
+
+    .badge-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; background: var(--danger); color: #fff;
+    }
+    .nav-btn.active .badge-count { background: #fff; color: var(--primary); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 22px 20px 64px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 15px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.16s ease; text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { border-color: #CBD5E1; background: #F1F5F9; }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-dark); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #059669; }
+    .btn-danger-outline { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .btn-danger-outline:hover:not(:disabled) { background: #FEE2E2; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .pill-lp { background: #E0E7FF; color: #3730A3; }
+    .pill-mat { background: #FEF3C7; color: #92400E; }
+    .pill-ct { background: #DBEAFE; color: #1E40AF; }
+    .pill-neutral { background: #F1F5F9; color: var(--text-muted); }
+    .pill-success { background: var(--success-soft); color: #065F46; }
+    .pill-danger { background: var(--danger-soft); color: #991B1B; }
+    .pill-warning { background: var(--warning-soft); color: #92400E; border: 1px solid var(--warning-border); }
+    .pill-sunday { background: linear-gradient(90deg, #FEF3C7, #FDE68A); color: #78350F; border: 1px solid #F59E0B; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #164488 58%, var(--primary) 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 26px;
+      margin-bottom: 20px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 25px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.4px; }
+    .hero p { font-size: 13.5px; color: rgba(255, 255, 255, 0.9); }
+
+    .countdown-panel {
+      background: rgba(9, 30, 58, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px; padding: 16px; text-align: center;
+    }
+    .countdown-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #BFDBFE; margin-bottom: 10px; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-unit {
+      background: rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 10px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-unit strong { display: block; font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .cd-unit span { font-size: 11px; color: rgba(255, 255, 255, 0.8); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card span { font-size: 12px; color: var(--text-light); font-weight: 600; }
+    .kpi-card strong { font-size: 23px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .kpi-card small { font-size: 11.5px; color: var(--text-muted); }
+
+    .weeks-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .week-tab {
+      white-space: nowrap; padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .week-tab:hover { border-color: var(--primary-border); color: var(--primary); }
+    .week-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    .toolbar-row {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-muted);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .filter-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    .search-input {
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+      font-size: 13px; min-width: 230px; flex: 1; max-width: 340px;
+    }
+    .search-input:focus { outline: none; border-color: var(--primary); }
+
+    .sim-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 15px;
+    }
+    .sim-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-sm); transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .sim-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--primary-border); }
+    .sim-card.is-ready { border-top: 4px solid var(--primary); }
+    .sim-card.is-done { border-top: 4px solid var(--success); }
+    .sim-card.is-progress { border-top: 4px solid var(--warning); background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 40%); }
+    .sim-card.is-locked { opacity: 0.84; background: #F8FAFC; }
+
+    .sim-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .sim-num { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .sim-date { font-size: 12px; color: var(--text-light); font-weight: 600; }
+    .sim-focus { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .sim-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sim-meta span {
+      font-size: 11px; font-weight: 600; color: var(--text-light);
+      background: #F1F5F9; padding: 3px 7px; border-radius: 6px;
+    }
+
+    .progress-bar { width: 100%; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #3B82F6); border-radius: 999px; transition: width 0.25s ease; }
+
+    .resume-banner {
+      background: var(--warning-soft); border: 1px solid var(--warning-border);
+      border-radius: var(--radius); padding: 13px 16px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    .exam-bar {
+      background: var(--navy); color: #fff; border-radius: var(--radius);
+      padding: 14px 18px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .exam-title-group h2 { font-size: 16px; font-weight: 700; }
+    .exam-title-group span { font-size: 12px; color: rgba(255, 255, 255, 0.8); }
+
+    .timer-box {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 11px; border-radius: 10px; font-variant-numeric: tabular-nums;
+    }
+    .timer-box.low-time { background: rgba(239, 68, 68, 0.28); border-color: #FCA5A5; animation: pulseWarn 1.4s infinite; }
+    @keyframes pulseWarn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    .timer-display { font-size: 18px; font-weight: 800; min-width: 78px; text-align: center; }
+    .icon-btn-dark {
+      background: rgba(255, 255, 255, 0.14); border: none; color: #fff;
+      padding: 5px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn-dark:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .exam-layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+    .question-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm);
+      font-size: calc(15px * var(--font-scale));
+    }
+    .q-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .q-number { font-size: 14px; font-weight: 800; color: var(--navy); }
+    .flag-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .flag-btn.flagged { background: var(--warning-soft); border-color: var(--warning); color: #B45309; }
+
+    .passage-box {
+      background: #F8FAFC; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 10px; margin-bottom: 18px; overflow: hidden;
+    }
+    .passage-toggle {
+      width: 100%; background: #EFF6FF; border: none; padding: 10px 15px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13.5px; font-weight: 700; color: var(--navy); cursor: pointer;
+    }
+    .passage-body {
+      padding: 15px 18px; font-size: calc(14.5px * var(--font-scale));
+      color: #1E293B; max-height: 360px; overflow-y: auto;
+    }
+    .passage-body p { margin-bottom: 10px; text-align: justify; }
+    .passage-body .p-num { display: inline-block; min-width: 22px; font-weight: 700; color: var(--primary); font-size: 12px; }
+
+    .q-stem { margin-bottom: 18px; color: var(--text); font-weight: 500; }
+    .q-stem table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; background: #fff; }
+    .q-stem th, .q-stem td { border: 1px solid #CBD5E1; padding: 7px 11px; text-align: left; }
+    .q-stem th { background: #EFF6FF; color: var(--navy); font-weight: 700; }
+    .svg-chart-wrap { margin: 12px 0; padding: 14px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; max-width: 520px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-row { display: flex; align-items: stretch; gap: 8px; }
+    .option-btn {
+      flex: 1; display: flex; align-items: flex-start; gap: 12px; text-align: left;
+      padding: 13px 15px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: inherit; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover { border-color: var(--primary-border); background: #F8FBFF; }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(29, 95, 209, 0.12); }
+    .option-btn.eliminated { opacity: 0.45; background: #F1F5F9; text-decoration: line-through; color: var(--text-light); }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 8px; background: #F1F5F9; color: var(--navy);
+      font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .option-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+
+    .scissor-btn {
+      width: 42px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text-light); display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0; transition: all 0.14s ease;
+    }
+    .scissor-btn:hover, .scissor-btn.active { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .q-footer {
+      margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .sidebar-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px; position: sticky; top: 82px; box-shadow: var(--shadow-sm);
+    }
+    .sidebar-panel h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 380px; overflow-y: auto; padding-right: 2px; margin-top: 12px; }
+    .q-cell {
+      height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+      color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; position: relative;
+    }
+    .q-cell:hover { border-color: var(--primary); }
+    .q-cell.answered { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .q-cell.current { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .q-cell.flagged::after { content: ''; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--warning); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 11.5px; color: var(--text-light); }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+    .result-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .verdict-box { border-radius: var(--radius-lg); padding: 22px; color: #fff; grid-column: span 2; }
+    .verdict-box.pass { background: linear-gradient(135deg, #065F46 0%, #10B981 100%); }
+    .verdict-box.fail { background: linear-gradient(135deg, #991B1B 0%, #EF4444 100%); }
+    .verdict-box h2 { font-size: 23px; font-weight: 800; margin: 6px 0; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; justify-content: center; }
+    .stat-card span { font-size: 12px; color: var(--text-light); font-weight: 600; }
+    .stat-card strong { font-size: 28px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+
+    .bar-row { margin-bottom: 13px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+
+    .review-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+    .review-item.is-correct { border-left: 5px solid var(--success); }
+    .review-item.is-wrong { border-left: 5px solid var(--danger); }
+    .review-item.is-blank { border-left: 5px solid var(--warning); }
+
+    .comment-box { margin-top: 11px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: #334155; }
+    .macete-box {
+      margin-top: 9px; background: linear-gradient(90deg, #EFF6FF 0%, #FFFBEB 100%);
+      border: 1px solid #BFDBFE; border-left: 4px solid var(--warning);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--navy);
+    }
+
+    .notebook-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 24px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .notebook-filters {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 15px; margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .notebook-filters input, .notebook-filters select {
+      padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; background: #fff;
+    }
+    .error-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+    .error-card-top { padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+    .error-card-top.lp { background: #EEF2FF; }
+    .error-card-top.mat { background: #FFFBEB; }
+    .error-card-top.ct { background: #EFF6FF; }
+    .error-card-body { padding: 18px 20px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }
+    .ans-box { padding: 10px 13px; border-radius: 10px; font-size: 13px; }
+    .ans-box.wrong { background: var(--danger-soft); border: 1px solid var(--danger-border); color: #7F1D1D; }
+    .ans-box.right { background: var(--success-soft); border: 1px solid var(--success-border); color: #064E3B; }
+    .reason-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+    .reason-chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+    .reason-chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .note-textarea { width: 100%; min-height: 64px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; resize: vertical; margin-top: 6px; background: #F8FAFC; }
+    .note-textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); display: grid; place-items: center; z-index: 100; padding: 16px; }
+    .modal-box { background: #fff; border-radius: var(--radius-lg); max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg); }
+    .modal-box h3 { font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+    .modal-box p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .drop-zone {
+      border: 2px dashed var(--primary-border); background: var(--primary-soft);
+      border-radius: 12px; padding: 18px; text-align: center; margin: 12px 0;
+    }
+
+    .footer-bar {
+      max-width: 1280px; margin: 0 auto 36px; padding: 16px 20px;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-light);
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .exam-layout { grid-template-columns: 1fr; }
+      .sidebar-panel { position: static; }
+      .verdict-box { grid-column: span 1; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 18px; }
+      .hero h2 { font-size: 20px; }
+      .question-card { padding: 16px; }
+      .q-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .notebook-filters, .no-print, .reason-chips, .footer-bar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .notebook-header { background: #0F2D52 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .error-card { break-inside: avoid; box-shadow: none; border: 1px solid #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigate('home')">
+        <div class="brand-logo">AP</div>
+        <div class="brand-text">
+          <h1>AProve</h1>
+          <span>IBGE Recenseador • Edital nº 03/2026 • Cesgranrio</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" id="nav-home" onclick="navigate('home')">Simulados (60)</button>
+        <button class="nav-btn" id="nav-notebook" onclick="navigate('notebook')">
+          Caderno de Erros <span class="badge-count" id="nav-error-badge">0</span>
+        </button>
+        <button class="nav-btn" id="nav-stats" onclick="navigate('stats')">Desempenho</button>
+        <button class="nav-btn subtle" onclick="openLoaderModal()">⚙️ Carregar Lote (.js / .json)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-home"></section>
+    <section id="view-exam" class="hidden"></section>
+    <section id="view-result" class="hidden"></section>
+    <section id="view-notebook" class="hidden"></section>
+    <section id="view-stats" class="hidden"></section>
+  </main>
+
+  <footer class="footer-bar no-print">
+    <span>AProve — Plataforma Modular IBGE Recenseador (12º Censo Agropecuário, Florestal e Aquícola)</span>
+    <button class="btn btn-sm" onclick="openLoaderModal()">⚙️ Carregar Lote (.js / .json) / Publicar</button>
+  </footer>
+
+  <div id="modal-root" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modal-title">Aviso</h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    window.APROVE_BANK = window.APROVE_BANK || {};
+    window._aproveReady = false;
+
+    function _normalizeSubject(subj) {
+      if (!subj) return "Conhecimentos Técnicos";
+      const s = String(subj).trim().toLowerCase();
+      if (s === "portugues" || s === "português" || s.includes("portugu")) return "Língua Portuguesa";
+      if (s === "matematica" || s === "matemática" || s.includes("matem")) return "Matemática";
+      if (s === "tecnicos" || s === "técnicos" || s.includes("técnic") || s.includes("tecnic")) return "Conhecimentos Técnicos";
+      return subj;
+    }
+
+    function _normalizeTextObj(tObj) {
+      if (!tObj) return null;
+      if (Array.isArray(tObj.paragraphs)) {
+        return { title: tObj.title || "Texto-base", source: tObj.source || "", paragraphs: tObj.paragraphs };
+      }
+      const rawBody = String(tObj.body || "");
+      const paragraphs = rawBody.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      return {
+        title: tObj.title || "Texto-base",
+        source: tObj.source || "",
+        paragraphs: paragraphs.length ? paragraphs : [rawBody]
+      };
+    }
+
+    function _formatStem(raw) {
+      const str = String(raw || "");
+      if (/<(table|div|svg|p|br|ul|ol)/i.test(str)) return str;
+      return str.replace(/\n/g, "<br>");
+    }
+
+    window.registrarSimulado = function(idOrPayload, maybePayload) {
+      let numId, payload;
+      if (typeof idOrPayload === "object" && idOrPayload !== null) {
+        payload = idOrPayload;
+        numId = Number(payload.id);
+      } else {
+        numId = Number(idOrPayload);
+        payload = maybePayload;
+      }
+
+      if (!numId || !payload) return false;
+      const rawQuestions = Array.isArray(payload.questoes)
+        ? payload.questoes
+        : (Array.isArray(payload.questions) ? payload.questions : null);
+      if (!rawQuestions || !rawQuestions.length) return false;
+
+      const textos = {};
+      const srcTexts = payload.textos || payload.texts || {};
+      Object.entries(srcTexts).forEach(([k, v]) => {
+        const norm = _normalizeTextObj(v);
+        if (norm) textos[k] = norm;
+      });
+
+      const questoes = rawQuestions.map((q, idx) => {
+        const qId = Number(q.id || q.num || (idx + 1));
+        let passageKey = q.passage || q.textId || null;
+        if (!passageKey && q.text && typeof q.text === "object") {
+          passageKey = `_inline_${qId}`;
+          const normInline = _normalizeTextObj(q.text);
+          if (normInline) textos[passageKey] = normInline;
+        }
+        return {
+          id: qId,
+          disciplina: _normalizeSubject(q.disciplina || q.subject),
+          topico: q.topico || q.topic || "Conteúdo do Edital",
+          passage: passageKey,
+          enunciado: _formatStem(q.enunciado || q.stem || ""),
+          alternativas: Array.isArray(q.alternativas) ? q.alternativas : (Array.isArray(q.options) ? q.options : []),
+          gabarito: typeof q.gabarito === "number" ? q.gabarito : Number(q.answer || 0),
+          comentario: q.comentario || q.comment || "",
+          macete: q.macete || q.tip || ""
+        };
+      });
+
+      window.APROVE_BANK[numId] = {
+        id: numId,
+        title: payload.title || null,
+        date: payload.date || null,
+        focus: payload.focus || null,
+        textos,
+        questoes
+      };
+
+      if (window._aproveReady && typeof window.onBankUpdated === "function") {
+        window.onBankUpdated(numId);
+      }
+      return true;
+    };
+  </script>
+
+  <script>
+    const STORAGE_KEYS = {
+      ACTIVE_EXAMS: "aprove_ibge60_active_v1",
+      ERRORS: "aprove_ibge60_errors_v1",
+      HISTORY: "aprove_ibge60_history_v1",
+      CUSTOM_BANK: "aprove_ibge60_custom_bank_v1"
+    };
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+    const ERROR_REASONS = ["Pegadinha da banca", "Lacuna teórica", "Falta de atenção", "Erro de cálculo"];
+    const EXAM_TARGET_ISO = "2027-01-31T13:00:00-03:00";
+
+    const WEEKS = [
+      { id: "ALL", label: "Todos (60)", range: [1, 60] },
+      { id: "W1", label: "Semana 1 (09/12–15/12)", range: [1, 7] },
+      { id: "W2", label: "Semana 2 (16/12–22/12)", range: [8, 14] },
+      { id: "W3", label: "Semana 3 (23/12–29/12)", range: [15, 21] },
+      { id: "W4", label: "Semana 4 (30/12–05/01)", range: [22, 28] },
+      { id: "W5", label: "Semana 5 (06/01–12/01)", range: [29, 35] },
+      { id: "W6", label: "Semana 6 (13/01–19/01)", range: [36, 42] },
+      { id: "W7", label: "Semana 7 (20/01–26/01)", range: [43, 49] },
+      { id: "W8", label: "Semana 8 (27/01–30/01)", range: [50, 53] },
+      { id: "BONUS", label: "Bônus Reta Final (54–60)", range: [54, 60] }
+    ];
+
+    const SUNDAY_IDS = new Set([5, 12, 19, 26, 33, 40, 47]);
+
+    const FOCUS_TOPICS = [
+      "Visão Geral do Edital: IBGE, 12º Censo Agro, Navegação, PCTs, CNEFE e Situações Especiais",
+      "Estrutura Censitária (Permanente vs. Temporária), Hierarquia e Regra de Três",
+      "Instrumentos de Trabalho (MME, DMC, Lista Prévia) e Interpretação de Textos",
+      "Descritivo do Setor (5 Partes), Limites/Linhas Secas e Frações Sucessivas",
+      "Simulação Oficial de Domingo: Cobertura Completa da Apostila + Crase e Vírgula",
+      "Divisão Político-Administrativa (2025), Geocódigo e Conversão de Hectares/km²",
+      "Situação e Tipos de Setores (50m/1km, 15+ e 50+) e Porcentagem Sucessiva",
+      "Povos e Comunidades Tradicionais (PCTs), AIOs, OIT 169 e Concordância Verbal",
+      "Endereço CNEFE (7 Componentes), Sigilo Estatístico e Sistemas do 1º Grau",
+      "Coordenadas Geográficas (Latitude/Longitude) e Escala Cartográfica",
+      "Estabelecimento Agropecuário: Data/Período de Referência e Subsistência vs. Lazer",
+      "Simulação Oficial de Domingo: Atividades Excluídas, Pesque-Pague e Gráficos",
+      "Produtores sem Área, Comodato, Arrendamento e Regra de Três Composta",
+      "Estabelecimentos de Indústrias, Boitel e Geometria Plana (Áreas/Perímetros)",
+      "Propriedade Rural vs. Estabelecimento e Semântica/Coesão Cesgranrio",
+      "Critério da Sede vs. Maior Parte das Terras e Volume/Capacidade (Litros)",
+      "Áreas Não Contínuas (4 Condições) e Rios/Estradas/Ferrovias + Regência Verbal",
+      "Sucessão, Partilha, Litígio e Estabelecimentos Sem Produção + Média/Mediana",
+      "Simulação Oficial de Domingo: Exploração Comunitária + Revisão Gramatical",
+      "Histórico dos Censos (1920–2027), FAO/Pronaf e Visualização Espacial",
+      "Atribuições do AOR, ACA, ACI, ACR, ACS, SIGC e Problemas com Decimais",
+      "Imagem de Satélite (FTLC), Legenda e Escala Gráfica + Conjunções",
+      "Setores a Serem Excluídos vs. Estruturas Não Setorizadas + MMC e MDC",
+      "Agrovila, ILPI/IACA, Baixo Patamar Domiciliar e Ortografia/Parônimos",
+      "AIOs no DMC, Guia-Intérprete (FUNAI/SESAI) e Razão/Proporção",
+      "Simulação Oficial de Domingo: Casos Práticos de Campo + Reescrita de Frases",
+      "CNEFE em Áreas Rurais: Modificador, Complemento e Ponto de Referência",
+      "Captura Manual de Coordenadas na Sede + Tabelas e Sistema Monetário",
+      "Lavoura Temporária, Permanente, Horticultura e Hidroponia + Acentuação",
+      "Produtores em Vazantes, Roças Itinerantes e Beira de Estrada + Frações",
+      "Confinamento de Gado (Boitel) e Terceiros + Equações do 1º Grau",
+      "Áreas Não Contínuas em Municípios Diferentes + Crase e Pontuação",
+      "Simulação Oficial de Domingo: Pegadinhas de Prazos e Números da Apostila",
+      "CNQ, CEQ, Analistas e Agentes de Qualidade + Porcentagem de Porcentagem",
+      "Ponto Inicial vs. Perímetro Inalterável + Leitura de Gráficos de Setores",
+      "Massa d'Água, Núcleo Urbano e Aglomerado Rural + Concordância com 'Se'",
+      "Autodeclaração e Multiplicidade de Identidades (PCTs) + Escala 1:250.000",
+      "Sigilo Estatístico em Endereços e Questionários + Áreas de Trapézio/Triângulo",
+      "Data (31/12/2026) vs. Período (2026) em Casos Limite + Coesão Referencial",
+      "Simulação Oficial de Domingo: Revisão Geral dos 8 Tópicos de Matemática",
+      "Estabelecimentos Novos (Pés Novos) e Perda Climática + Verbo Haver Impessoal",
+      "Exploração Comunitária Coletiva vs. Individual + Regra de Três Inversa",
+      "Rede Nacional do IBGE (27 SES / 566 Agências) + Conversão cm³/dm³/Litros",
+      "Manual do Recenseador e Rotina Diária de Coleta + Ordem das Ideias",
+      "Limites Naturais, Artificiais e Linhas Secas + Planificação de Sólidos",
+      "Divisão Territorial (5.569 Municípios / 10.744 Distritos) + Sistemas Lineares",
+      "Simulação Oficial de Domingo: Prova Padrão Completa (Último Domingo)",
+      "Revisão de Situações Especiais (Indústria, Partilha, Litígio) + Regência",
+      "Revisão de Endereços CNEFE e Coordenadas + Tabelas e Mediana",
+      "Reta Final 1: Revisão Intensiva de Conceitos-Chave do 12º Censo Agro",
+      "Reta Final 2: Revisão Intensiva de Pegadinhas Cesgranrio em Português",
+      "Reta Final 3: Revisão Intensiva de Matemática Aplicada ao Campo",
+      "Véspera da Prova: Simulado de Confiança e Revisão de Regras de Ouro",
+      "Bônus 01: Especial Estrutura Organizacional, Hierarquia e SIGC",
+      "Bônus 02: Especial Navegação, Mapas, Escalas e Descritivo do Setor",
+      "Bônus 03: Especial Estruturas Territoriais, Tipos de Setores e PCTs/AIOs",
+      "Bônus 04: Especial Endereço CNEFE, Sigilo Estatístico e Coordenadas",
+      "Bônus 05: Especial Estabelecimento Agropecuário e Produtores sem Área",
+      "Bônus 06: Especial Situações Especiais (Boitel, Áreas Não Contínuas, Partilha)",
+      "Bônus 07: Especial Super Revisão Final — 100% Padrão Cesgranrio"
+    ];
+
+    const CATALOG = Array.from({ length: 60 }, (_, idx) => {
+      const id = idx + 1;
+      let dateLabel = "Bônus Reta Final";
+      let weekId = "BONUS";
+      if (id <= 53) {
+        const d = new Date(2026, 11, 9 + idx);
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const yyyy = d.getFullYear();
+        dateLabel = `${dd}/${mm}/${yyyy}`;
+        const w = WEEKS.find(wk => wk.id !== "ALL" && id >= wk.range[0] && id <= wk.range[1]);
+        weekId = w ? w.id : "W8";
+      }
+      return {
+        id,
+        code: String(id).padStart(2, "0"),
+        title: `Simulado ${String(id).padStart(2, "0")}`,
+        dateLabel,
+        weekId,
+        isSunday: SUNDAY_IDS.has(id),
+        focus: FOCUS_TOPICS[idx]
+      };
+    });
+
+    function loadJSON(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    (function restoreCustomBank() {
+      const saved = loadJSON(STORAGE_KEYS.CUSTOM_BANK, {});
+      Object.entries(saved).forEach(([id, payload]) => window.registrarSimulado(Number(id), payload));
+    })();
+
+    let state = {
+      view: "home",
+      activeWeek: "ALL",
+      statusFilter: "Todos",
+      searchQuery: "",
+      activeExams: loadJSON(STORAGE_KEYS.ACTIVE_EXAMS, {}),
+      currentExamId: null,
+      errors: loadJSON(STORAGE_KEYS.ERRORS, {}),
+      history: loadJSON(STORAGE_KEYS.HISTORY, []),
+      lastResult: null,
+      timerInterval: null,
+      countdownInterval: null,
+      timerPaused: false,
+      timerHidden: false,
+      fontScale: 1,
+      examDiscFilter: "Todas",
+      passageOpen: true,
+      resultFilter: "all",
+      nbFilterStatus: "pending",
+      nbFilterSim: "Todos",
+      nbFilterDisc: "Todas",
+      nbFilterReason: "Todos",
+      nbSearch: ""
+    };
+
+    window.onBankUpdated = function(simId) {
+      if (simId && window.APROVE_BANK[simId]) {
+        const meta = CATALOG.find(c => c.id === simId);
+        const bank = window.APROVE_BANK[simId];
+        if (meta) {
+          if (bank.title) meta.title = bank.title;
+          if (bank.date) meta.dateLabel = bank.date;
+          if (bank.focus) meta.focus = bank.focus;
+        }
+      }
+      updateErrorBadge();
+      if (state.view === "home") renderHome();
+    };
+
+    function getSimData(simId) {
+      return window.APROVE_BANK[simId] || null;
+    }
+
+    function getQuestionByUid(uid) {
+      const [simIdStr, qIdStr] = String(uid).split("_");
+      const sim = getSimData(Number(simIdStr));
+      if (!sim) return null;
+      const q = sim.questoes.find(item => item.id === Number(qIdStr));
+      return q ? { ...q, simId: Number(simIdStr), uid } : null;
+    }
+
+    function getPendingErrors() {
+      return Object.values(state.errors).filter(e => !e.mastered);
+    }
+
+    function updateErrorBadge() {
+      const el = document.getElementById("nav-error-badge");
+      if (el) el.textContent = getPendingErrors().length;
+    }
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function showModal({ title, html, confirmText = "Confirmar", cancelText = "Cancelar", onConfirm, danger = false }) {
+      const root = document.getElementById("modal-root");
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = html;
+      const actions = document.getElementById("modal-actions");
+      actions.innerHTML = "";
+      if (cancelText) {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = cancelText;
+        b.onclick = () => root.classList.add("hidden");
+        actions.appendChild(b);
+      }
+      if (confirmText) {
+        const ok = document.createElement("button");
+        ok.className = danger ? "btn btn-danger-outline" : "btn btn-primary";
+        ok.textContent = confirmText;
+        ok.onclick = () => {
+          root.classList.add("hidden");
+          if (onConfirm) onConfirm();
+        };
+        actions.appendChild(ok);
+      }
+      root.classList.remove("hidden");
+    }
+
+    function startOfficialCountdown() {
+      if (state.countdownInterval) clearInterval(state.countdownInterval);
+      const update = () => {
+        const target = new Date(EXAM_TARGET_ISO).getTime();
+        const diff = Math.max(0, target - Date.now());
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, "0"); };
+        set("cd-days", d);
+        set("cd-hours", h);
+        set("cd-mins", m);
+        set("cd-secs", s);
+      };
+      update();
+      state.countdownInterval = setInterval(update, 1000);
+    }
+
+    function navigate(view) {
+      if (state.view === "exam" && view !== "exam") stopExamTimer();
+      state.view = view;
+      ["home", "exam", "result", "notebook", "stats"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view);
+      });
+      ["home", "notebook", "stats"].forEach(v => {
+        const b = document.getElementById(`nav-${v}`);
+        if (b) b.classList.toggle("active", v === view);
+      });
+      updateErrorBadge();
+      if (view === "home") renderHome();
+      if (view === "exam") renderExam();
+      if (view === "result") renderResult();
+      if (view === "notebook") renderNotebook();
+      if (view === "stats") renderStats();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getSimStatus(simId) {
+      const hasData = !!getSimData(simId);
+      const active = state.activeExams[simId];
+      const bestHist = state.history.find(h => h.simId === simId);
+      if (!hasData) return { key: "locked", label: "Em breve", pct: 0 };
+      if (active) {
+        const ans = Object.keys(active.answers || {}).length;
+        const tot = active.uids.length;
+        return { key: "progress", label: `Em andamento (${ans}/${tot})`, pct: Math.round((ans / tot) * 100) };
+      }
+      if (bestHist) {
+        return { key: "done", label: `Concluído — ${bestHist.correct}/${bestHist.total}`, pct: 100, hist: bestHist };
+      }
+      return { key: "ready", label: "Disponível", pct: 0 };
+    }
+
+    function renderHome() {
+      const releasedCount = CATALOG.filter(c => !!getSimData(c.id)).length;
+      const doneSimIds = new Set(state.history.filter(h => h.simId >= 1 && h.simId <= 60).map(h => h.simId));
+      const completedCount = doneSimIds.size;
+      const avgPct = state.history.length ? Math.round(state.history.reduce((a, h) => a + h.pct, 0) / state.history.length) : 0;
+      const passCount = state.history.filter(h => h.passed).length;
+      const pendingErrors = getPendingErrors().length;
+
+      const activeList = Object.values(state.activeExams);
+      let resumeHtml = "";
+      if (activeList.length) {
+        const last = activeList[0];
+        const ans = Object.keys(last.answers || {}).length;
+        resumeHtml = `
+          <div class="resume-banner">
+            <div>
+              <strong>Simulado em andamento:</strong> ${last.title}
+              <div style="font-size:12.5px;color:#92400E;">${ans}/${last.uids.length} respondidas • Tempo restante: ${formatTime(last.remainingSec)}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="openExamSession('${last.key}')">Retomar agora</button>
+              <button class="btn btn-sm" onclick="discardExamSession('${last.key}')">Descartar</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const wkObj = WEEKS.find(w => w.id === state.activeWeek) || WEEKS[0];
+      const qTerm = state.searchQuery.trim().toLowerCase();
+
+      const filtered = CATALOG.filter(c => {
+        if (c.id < wkObj.range[0] || c.id > wkObj.range[1]) return false;
+        const st = getSimStatus(c.id);
+        if (state.statusFilter === "Liberados" && st.key !== "ready" && st.key !== "progress" && st.key !== "done") return false;
+        if (state.statusFilter === "Em andamento" && st.key !== "progress") return false;
+        if (state.statusFilter === "Concluídos" && st.key !== "done") return false;
+        if (state.statusFilter === "Em breve" && st.key !== "locked") return false;
+        if (qTerm) {
+          const blob = `${c.title} ${c.code} ${c.dateLabel} ${c.focus}`.toLowerCase();
+          if (!blob.includes(qTerm)) return false;
+        }
+        return true;
+      });
+
+      const cardsHtml = filtered.map(c => {
+        const st = getSimStatus(c.id);
+        const cardCls = st.key === "done" ? "is-done" : st.key === "progress" ? "is-progress" : st.key === "ready" ? "is-ready" : "is-locked";
+        const statusPill = st.key === "done"
+          ? `<span class="pill pill-success">${st.label}</span>`
+          : st.key === "progress"
+          ? `<span class="pill pill-warning">${st.label}</span>`
+          : st.key === "ready"
+          ? `<span class="pill pill-ct">Disponível</span>`
+          : `<span class="pill pill-neutral">Em breve</span>`;
+
+        const actionBtn = st.key === "locked"
+          ? `<button class="btn btn-sm" disabled>Aguardando lote</button>`
+          : st.key === "progress"
+          ? `<button class="btn btn-primary btn-sm" onclick="openExamSession('${c.id}')">Continuar Simulado →</button>`
+          : st.key === "done"
+          ? `<button class="btn btn-navy btn-sm" onclick="startSimulado(${c.id})">Refazer Simulado</button>`
+          : `<button class="btn btn-primary btn-sm" onclick="startSimulado(${c.id})">Iniciar Simulado →</button>`;
+
+        return `
+          <article class="sim-card ${cardCls}">
+            <div>
+              <div class="sim-card-head">
+                <div>
+                  <div class="sim-num">${c.title}</div>
+                  <div class="sim-date">${c.dateLabel}</div>
+                </div>
+                ${statusPill}
+              </div>
+              ${c.isSunday ? `<div style="margin-top:8px;"><span class="pill pill-sunday">☀️ Domingo • Simulação 13h–17h</span></div>` : ""}
+              <p class="sim-focus">${c.focus}</p>
+              <div class="sim-meta">
+                <span>15 Port</span><span>15 Mat</span><span>30 Téc</span><span>4h • 60 pts</span>
+              </div>
+            </div>
+            <div>
+              <div class="progress-bar" style="margin-bottom:10px;">
+                <div class="progress-fill" style="width:${st.pct}%;background:${st.key === "done" ? "var(--success)" : st.key === "progress" ? "var(--warning)" : "var(--primary)"};"></div>
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("view-home").innerHTML = `
+        ${resumeHtml}
+        <div class="hero">
+          <div>
+            <div class="hero-badge">Prova: 31/01/2027 • 13h às 17h (Brasília) • 60 Questões • 4h • Critério: ≥ 30% geral e ≥ 1 pt/disciplina</div>
+            <h2>Jornada dos 60 Simulados Completos — IBGE Recenseador</h2>
+            <p>Plataforma modular no padrão exato da Fundação Cesgranrio (nível fundamental). Cada simulado traz 60 questões inéditas e comentadas, cronômetro de 4h, tesourinha e Caderno de Erros unificado.</p>
+          </div>
+          <div class="countdown-panel">
+            <div class="countdown-label">Contagem Regressiva para a Prova Oficial</div>
+            <div class="countdown-grid">
+              <div class="cd-unit"><strong id="cd-days">--</strong><span>Dias</span></div>
+              <div class="cd-unit"><strong id="cd-hours">--</strong><span>Horas</span></div>
+              <div class="cd-unit"><strong id="cd-mins">--</strong><span>Min</span></div>
+              <div class="cd-unit"><strong id="cd-secs">--</strong><span>Seg</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Simulados Liberados</span>
+            <strong>${releasedCount} / 60</strong>
+            <small>Prontos para responder</small>
+          </div>
+          <div class="kpi-card">
+            <span>Simulados Concluídos</span>
+            <strong>${completedCount} / 60</strong>
+            <small>${Math.round((completedCount / 60) * 100)}% da meta completa</small>
+          </div>
+          <div class="kpi-card">
+            <span>Média Geral</span>
+            <strong>${state.history.length ? avgPct + "%" : "—"}</strong>
+            <small>${passCount} aprovação(ões) no edital</small>
+          </div>
+          <div class="kpi-card" style="border-color:var(--danger-border);background:#FFFDFD;cursor:pointer;" onclick="navigate('notebook')">
+            <span>Caderno de Erros Unificado</span>
+            <strong style="color:${pendingErrors ? "var(--danger)" : "var(--success)"};">${pendingErrors} pendente(s)</strong>
+            <small>Clique para revisar ou gerar PDF →</small>
+          </div>
+        </div>
+
+        <div class="weeks-bar">
+          ${WEEKS.map(w => `
+            <button class="week-tab ${state.activeWeek === w.id ? "active" : ""}" onclick="setWeekTab('${w.id}')">${w.label}</button>
+          `).join("")}
+        </div>
+
+        <div class="toolbar-row">
+          <div class="filter-pills">
+            ${["Todos", "Liberados", "Em andamento", "Concluídos", "Em breve"].map(f => `
+              <button class="filter-pill ${state.statusFilter === f ? "active" : ""}" onclick="setStatusFilter('${f}')">${f}</button>
+            `).join("")}
+          </div>
+          <input type="search" class="search-input" placeholder="Buscar por nº, data ou assunto..." value="${state.searchQuery}" oninput="setSearchQuery(this.value)" />
+        </div>
+
+        <div class="sim-grid">
+          ${cardsHtml || `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-light);">Nenhum simulado encontrado com os filtros atuais.</div>`}
+        </div>
+      `;
+      startOfficialCountdown();
+    }
+
+    function setWeekTab(id) { state.activeWeek = id; renderHome(); }
+    function setStatusFilter(f) { state.statusFilter = f; renderHome(); }
+    function setSearchQuery(v) { state.searchQuery = v; renderHome(); }
+
+    function startSimulado(simId) {
+      const data = getSimData(simId);
+      if (!data) return;
+      const meta = CATALOG.find(c => c.id === simId);
+      const key = String(simId);
+      const uids = data.questoes.map(q => `${simId}_${q.id}`);
+
+      state.activeExams[key] = {
+        key,
+        simId,
+        title: `${meta.title} (${meta.dateLabel})`,
+        uids,
+        durationSec: 4 * 3600,
+        remainingSec: 4 * 3600,
+        currentIndex: 0,
+        answers: {},
+        eliminated: {},
+        flagged: {},
+        isErrorReview: false
+      };
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      openExamSession(key);
+    }
+
+    function startErrorReviewExam() {
+      const pending = getPendingErrors();
+      if (!pending.length) return;
+      const uids = pending.map(e => e.uid).filter(uid => !!getQuestionByUid(uid));
+      if (!uids.length) return;
+      const key = "ERR_REVIEW";
+      state.activeExams[key] = {
+        key,
+        simId: 0,
+        title: `Revisão do Caderno de Erros (${uids.length} questões)`,
+        uids,
+        durationSec: Math.max(600, uids.length * 240),
+        remainingSec: Math.max(600, uids.length * 240),
+        currentIndex: 0,
+        answers: {},
+        eliminated: {},
+        flagged: {},
+        isErrorReview: true
+      };
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      openExamSession(key);
+    }
+
+    function openExamSession(key) {
+      if (!state.activeExams[key]) return;
+      state.currentExamId = key;
+      state.timerPaused = false;
+      state.timerHidden = false;
+      state.examDiscFilter = "Todas";
+      state.passageOpen = true;
+      navigate("exam");
+      startExamTimer();
+    }
+
+    function discardExamSession(key) {
+      showModal({
+        title: "Descartar simulado em andamento?",
+        html: "<p>As respostas marcadas nesta tentativa não finalizada serão apagadas.</p>",
+        confirmText: "Descartar",
+        danger: true,
+        onConfirm: () => {
+          delete state.activeExams[key];
+          saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+          renderHome();
+        }
+      });
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      state.timerInterval = setInterval(() => {
+        const ex = state.activeExams[state.currentExamId];
+        if (!ex || state.timerPaused) return;
+        ex.remainingSec = Math.max(0, ex.remainingSec - 1);
+        saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+        const disp = document.getElementById("timer-display");
+        const box = document.getElementById("timer-box");
+        if (disp) disp.textContent = state.timerHidden ? "••:••:••" : formatTime(ex.remainingSec);
+        if (box) box.classList.toggle("low-time", ex.remainingSec <= 900 && !state.timerHidden);
+        if (ex.remainingSec === 0) {
+          stopExamTimer();
+          showModal({
+            title: "Tempo esgotado!",
+            html: "<p>As 4 horas de prova terminaram. Vamos corrigir seu simulado agora.</p>",
+            confirmText: "Ver Resultado",
+            cancelText: null,
+            onConfirm: () => finishExam()
+          });
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+    }
+
+    function renderExam() {
+      const ex = state.activeExams[state.currentExamId];
+      if (!ex) return navigate("home");
+
+      const uid = ex.uids[ex.currentIndex];
+      const q = getQuestionByUid(uid);
+      if (!q) return navigate("home");
+
+      const simData = getSimData(q.simId);
+      const total = ex.uids.length;
+      const ansCount = Object.keys(ex.answers).length;
+      const pctDone = Math.round((ansCount / total) * 100);
+      const userAns = ex.answers[uid];
+      const elimArr = ex.eliminated[uid] || [];
+      const isFlagged = !!ex.flagged[uid];
+      const discPill = q.disciplina === "Língua Portuguesa" ? "pill-lp" : q.disciplina === "Matemática" ? "pill-mat" : "pill-ct";
+
+      let passageHtml = "";
+      if (q.passage && simData && simData.textos && simData.textos[q.passage]) {
+        const pObj = simData.textos[q.passage];
+        passageHtml = `
+          <div class="passage-box">
+            <button class="passage-toggle" onclick="togglePassage()">
+              <span>Texto-base: ${pObj.title}</span>
+              <span>${state.passageOpen ? "Ocultar ▲" : "Ler texto ▼"}</span>
+            </button>
+            ${state.passageOpen ? `
+              <div class="passage-body">
+                ${pObj.paragraphs.map((p, i) => `<p><span class="p-num">${i + 1}</span> ${p}</p>`).join("")}
+                <div style="font-size:11.5px;color:var(--text-light);margin-top:6px;"><em>${pObj.source || ""}</em></div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      const optionsHtml = q.alternativas.map((alt, idx) => {
+        const isSel = userAns === idx;
+        const isElim = elimArr.includes(idx);
+        return `
+          <div class="option-row">
+            <button class="option-btn ${isSel ? "selected" : ""} ${isElim ? "eliminated" : ""}" onclick="selectOption('${uid}', ${idx})">
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span>${alt}</span>
+            </button>
+            <button class="scissor-btn ${isElim ? "active" : ""}" title="${isElim ? "Restaurar" : "Riscar (Tesourinha)"}" onclick="toggleEliminate('${uid}', ${idx})">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const discs = ["Todas", ...new Set(ex.uids.map(u => getQuestionByUid(u).disciplina))];
+      const gridCells = ex.uids.map((u, idx) => {
+        const qi = getQuestionByUid(u);
+        if (state.examDiscFilter !== "Todas" && qi.disciplina !== state.examDiscFilter) return "";
+        const cls = ["q-cell", idx === ex.currentIndex ? "current" : "", ex.answers[u] !== undefined ? "answered" : "", ex.flagged[u] ? "flagged" : ""].join(" ");
+        return `<button class="${cls}" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
+
+      document.getElementById("view-exam").innerHTML = `
+        <div class="exam-bar">
+          <div class="exam-title-group">
+            <h2>${ex.title}</h2>
+            <span>Questão ${ex.currentIndex + 1} de ${total} • ${ansCount} respondida(s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="timer-box ${ex.remainingSec <= 900 && !state.timerHidden ? "low-time" : ""}" id="timer-box">
+              <span class="timer-display" id="timer-display">${state.timerHidden ? "••:••:••" : formatTime(ex.remainingSec)}</span>
+              <button class="icon-btn-dark" onclick="togglePauseTimer()">${state.timerPaused ? "Retomar" : "Pausar"}</button>
+              <button class="icon-btn-dark" onclick="toggleHideTimer()">${state.timerHidden ? "Mostrar" : "Ocultar"}</button>
+              <button class="icon-btn-dark" onclick="resetExamTimer()">Zerar</button>
+            </div>
+            <button class="btn btn-success btn-sm" onclick="confirmFinishExam()">Finalizar Prova ✓</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <div class="filter-pills">
+            ${discs.map(d => `<button class="filter-pill ${state.examDiscFilter === d ? "active" : ""}" onclick="setExamDiscFilter('${d}')">${d}</button>`).join("")}
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="changeFont(-0.08)">A-</button>
+            <button class="btn btn-sm" onclick="changeFont(0.08)">A+</button>
+          </div>
+        </div>
+
+        <div class="exam-layout">
+          <div class="question-card">
+            <div class="q-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="q-number">Questão ${ex.currentIndex + 1}</span>
+                <span class="pill ${discPill}">${q.disciplina}</span>
+                <span class="pill pill-neutral">${q.topico}</span>
+              </div>
+              <button class="flag-btn ${isFlagged ? "flagged" : ""}" onclick="toggleFlag('${uid}')">
+                🚩 ${isFlagged ? "Marcada p/ revisão" : "Marcar p/ revisão"}
+              </button>
+            </div>
+            ${passageHtml}
+            <div class="q-stem">${q.enunciado}</div>
+            <div class="options-list">${optionsHtml}</div>
+            <div class="q-footer">
+              <div style="display:flex;gap:8px;">
+                <button class="btn" onclick="goToQuestion(${ex.currentIndex - 1})" ${ex.currentIndex === 0 ? "disabled" : ""}>← Anterior</button>
+                <button class="btn btn-sm" onclick="clearAnswer('${uid}')" ${userAns === undefined ? "disabled" : ""}>Limpar</button>
+              </div>
+              ${ex.currentIndex < total - 1
+                ? `<button class="btn btn-primary" onclick="goToQuestion(${ex.currentIndex + 1})">Próxima →</button>`
+                : `<button class="btn btn-success" onclick="confirmFinishExam()">Finalizar e Corrigir ✓</button>`}
+            </div>
+          </div>
+
+          <aside class="sidebar-panel">
+            <h3><span>Mapa de Questões</span><span style="color:var(--primary);">${pctDone}%</span></h3>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pctDone}%"></div></div>
+            <div class="q-grid">${gridCells}</div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:var(--navy);"></i>Atual</span>
+              <span><i class="legend-dot" style="background:var(--primary-soft);border:1px solid var(--primary-border);"></i>Respondida</span>
+              <span><i class="legend-dot" style="background:var(--warning);border-radius:50%;"></i>Revisão</span>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function selectOption(uid, idx) {
+      const ex = state.activeExams[state.currentExamId];
+      ex.answers[uid] = idx;
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      renderExam();
+    }
+    function clearAnswer(uid) {
+      const ex = state.activeExams[state.currentExamId];
+      delete ex.answers[uid];
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      renderExam();
+    }
+    function toggleEliminate(uid, idx) {
+      const ex = state.activeExams[state.currentExamId];
+      const arr = ex.eliminated[uid] || [];
+      const pos = arr.indexOf(idx);
+      if (pos >= 0) arr.splice(pos, 1); else arr.push(idx);
+      ex.eliminated[uid] = arr;
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      renderExam();
+    }
+    function toggleFlag(uid) {
+      const ex = state.activeExams[state.currentExamId];
+      ex.flagged[uid] = !ex.flagged[uid];
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      renderExam();
+    }
+    function togglePassage() { state.passageOpen = !state.passageOpen; renderExam(); }
+    function goToQuestion(idx) {
+      const ex = state.activeExams[state.currentExamId];
+      if (!ex || idx < 0 || idx >= ex.uids.length) return;
+      ex.currentIndex = idx;
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      renderExam();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function setExamDiscFilter(d) {
+      state.examDiscFilter = d;
+      const ex = state.activeExams[state.currentExamId];
+      if (d !== "Todas") {
+        const i = ex.uids.findIndex(u => getQuestionByUid(u).disciplina === d);
+        if (i >= 0) ex.currentIndex = i;
+      }
+      renderExam();
+    }
+    function changeFont(delta) {
+      state.fontScale = Math.min(1.25, Math.max(0.88, +(state.fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+    }
+    function togglePauseTimer() { state.timerPaused = !state.timerPaused; renderExam(); }
+    function toggleHideTimer() { state.timerHidden = !state.timerHidden; renderExam(); }
+    function resetExamTimer() {
+      const ex = state.activeExams[state.currentExamId];
+      showModal({
+        title: "Zerar cronômetro?",
+        html: "<p>O tempo restante voltará para a duração inicial desta prova.</p>",
+        confirmText: "Reiniciar",
+        onConfirm: () => { ex.remainingSec = ex.durationSec; saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams); renderExam(); }
+      });
+    }
+    function confirmFinishExam() {
+      const ex = state.activeExams[state.currentExamId];
+      const total = ex.uids.length;
+      const ans = Object.keys(ex.answers).length;
+      const blank = total - ans;
+      showModal({
+        title: "Finalizar e corrigir prova?",
+        html: blank > 0
+          ? `<p>Você respondeu <strong>${ans} de ${total}</strong> questões (<strong>${blank} em branco</strong>). Todas as questões erradas ou em branco irão automaticamente para o seu Caderno de Erros.</p>`
+          : `<p>Todas as <strong>${total} questões</strong> foram respondidas! Deseja gerar seu boletim e atualizar o Caderno de Erros?</p>`,
+        confirmText: "Corrigir agora",
+        onConfirm: () => finishExam()
+      });
+    }
+
+    function finishExam() {
+      stopExamTimer();
+      const ex = state.activeExams[state.currentExamId];
+      const total = ex.uids.length;
+      const timeSpentSec = Math.max(1, ex.durationSec - ex.remainingSec);
+
+      let correct = 0, wrong = 0, blank = 0;
+      const byDisc = {};
+      const items = [];
+
+      ex.uids.forEach((uid, idx) => {
+        const q = getQuestionByUid(uid);
+        const userAns = ex.answers[uid];
+        const isBlank = userAns === undefined;
+        const isCorrect = !isBlank && userAns === q.gabarito;
+
+        if (!byDisc[q.disciplina]) byDisc[q.disciplina] = { correct: 0, total: 0 };
+        byDisc[q.disciplina].total++;
+
+        if (isCorrect) {
+          correct++;
+          byDisc[q.disciplina].correct++;
+          if (ex.isErrorReview && state.errors[uid]) state.errors[uid].mastered = true;
+        } else {
+          if (isBlank) blank++; else wrong++;
+          const prev = state.errors[uid];
+          state.errors[uid] = {
+            uid,
+            simId: q.simId,
+            simTitle: `Simulado ${String(q.simId).padStart(2, "0")}`,
+            userAnswer: isBlank ? null : userAns,
+            reason: prev ? prev.reason : "",
+            note: prev ? prev.note : "",
+            mastered: false,
+            updatedAt: new Date().toLocaleDateString("pt-BR")
+          };
+        }
+        items.push({ index: idx + 1, q, userAns, isBlank, isCorrect });
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      const minOverall = pct >= 30;
+      const minEachDisc = Object.values(byDisc).every(d => d.correct >= 1);
+      const passed = minOverall && minEachDisc;
+
+      const resultObj = {
+        simId: ex.simId,
+        title: ex.title,
+        date: new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
+        total, correct, wrong, blank, pct, timeSpentSec, byDisc, passed, minOverall, minEachDisc, items
+      };
+
+      state.history.unshift({
+        simId: ex.simId, title: ex.title, date: resultObj.date, total, correct, pct, passed, byDisc
+      });
+
+      delete state.activeExams[ex.key];
+      saveJSON(STORAGE_KEYS.ACTIVE_EXAMS, state.activeExams);
+      saveJSON(STORAGE_KEYS.ERRORS, state.errors);
+      saveJSON(STORAGE_KEYS.HISTORY, state.history.slice(0, 100));
+
+      state.currentExamId = null;
+      state.lastResult = resultObj;
+      state.resultFilter = "all";
+      navigate("result");
+    }
+
+    function renderResult() {
+      const r = state.lastResult;
+      if (!r) return navigate("home");
+
+      const discBars = Object.entries(r.byDisc).map(([disc, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${disc}</span>
+              <span>${d.correct}/${d.total} (${p}%) ${d.correct >= 1 ? "✓" : "✗ zerou"}</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${p}%;background:${d.correct >= 1 ? "var(--primary)" : "var(--danger)"};"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const filtered = r.items.filter(it => {
+        if (state.resultFilter === "correct") return it.isCorrect;
+        if (state.resultFilter === "wrong") return !it.isCorrect && !it.isBlank;
+        if (state.resultFilter === "blank") return it.isBlank;
+        return true;
+      });
+
+      const reviewHtml = filtered.map(it => {
+        const stClass = it.isCorrect ? "is-correct" : it.isBlank ? "is-blank" : "is-wrong";
+        const stPill = it.isCorrect ? `<span class="pill pill-success">Acertou ✓</span>`
+          : it.isBlank ? `<span class="pill pill-warning">Em branco</span>`
+          : `<span class="pill pill-danger">Errou ✗</span>`;
+        return `
+          <div class="review-item ${stClass}">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <div><strong>Questão ${it.index}</strong> • <span style="font-size:13px;color:var(--text-muted);">${it.q.disciplina} — ${it.q.topico}</span></div>
+              ${stPill}
+            </div>
+            <div style="font-size:14px;margin-bottom:10px;">${it.q.enunciado}</div>
+            <div style="font-size:13px;display:flex;gap:14px;flex-wrap:wrap;">
+              <span><strong>Sua resposta:</strong> ${it.isBlank ? "Em branco" : LETTERS[it.userAns] + ") " + it.q.alternativas[it.userAns]}</span>
+              <span style="color:#065F46;"><strong>Gabarito:</strong> ${LETTERS[it.q.gabarito]}) ${it.q.alternativas[it.q.gabarito]}</span>
+            </div>
+            <div class="comment-box"><strong>Comentário:</strong> ${it.q.comentario}</div>
+            <div class="macete-box"><strong>💡 Macete / Regra de Ouro:</strong> ${it.q.macete}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("view-result").innerHTML = `
+        <div class="result-hero">
+          <div class="verdict-box ${r.passed ? "pass" : "fail"}">
+            <span style="font-size:12px;font-weight:700;opacity:0.9;">VEREDITO — EDITAL Nº 03/2026 (IBGE / CESGRANRIO)</span>
+            <h2>${r.passed ? "APROVADO / CLASSIFICÁVEL ✓" : "ELIMINADO PELOS CRITÉRIOS DO EDITAL"}</h2>
+            <p style="font-size:13.5px;opacity:0.92;">
+              Critério 1 (≥ 30% geral): <strong>${r.pct}% ${r.minOverall ? "✓" : "✗"}</strong> &nbsp;|&nbsp;
+              Critério 2 (≥ 1 pt por disciplina): <strong>${r.minEachDisc ? "Atingido ✓" : "Não atingido ✗"}</strong>
+            </p>
+          </div>
+          <div class="stat-card"><span>Pontuação</span><strong>${r.correct} / ${r.total}</strong><span>${r.pct}% de acertos</span></div>
+          <div class="stat-card"><span>Tempo</span><strong>${formatTime(r.timeSpentSec)}</strong><span>${r.wrong} erro(s) • ${r.blank} em branco</span></div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h3 style="color:var(--navy);font-size:16px;">Desempenho por Disciplina</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="navigate('notebook')">Caderno de Erros (${getPendingErrors().length})</button>
+              <button class="btn btn-sm" onclick="navigate('home')">Grade dos 60 Simulados</button>
+            </div>
+          </div>
+          ${discBars}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <h3 style="color:var(--navy);font-size:16px;">Gabarito Comentado</h3>
+          <div class="filter-pills">
+            <button class="filter-pill ${state.resultFilter === "all" ? "active" : ""}" onclick="setResultFilter('all')">Todas (${r.total})</button>
+            <button class="filter-pill ${state.resultFilter === "correct" ? "active" : ""}" onclick="setResultFilter('correct')">Certas (${r.correct})</button>
+            <button class="filter-pill ${state.resultFilter === "wrong" ? "active" : ""}" onclick="setResultFilter('wrong')">Erradas (${r.wrong})</button>
+            <button class="filter-pill ${state.resultFilter === "blank" ? "active" : ""}" onclick="setResultFilter('blank')">Em branco (${r.blank})</button>
+          </div>
+        </div>
+        ${reviewHtml || `<div class="card" style="text-align:center;color:var(--text-light);">Nenhuma questão neste filtro.</div>`}
+      `;
+    }
+    function setResultFilter(f) { state.resultFilter = f; renderResult(); }
+
+    function renderNotebook() {
+      const all = Object.values(state.errors);
+      const pending = all.filter(e => !e.mastered).length;
+      const mastered = all.filter(e => e.mastered).length;
+      const domPct = all.length ? Math.round((mastered / all.length) * 100) : 0;
+      const simOptions = ["Todos", ...new Set(all.map(e => e.simTitle))];
+
+      const filtered = all.filter(e => {
+        const q = getQuestionByUid(e.uid);
+        if (!q) return false;
+        if (state.nbFilterStatus === "pending" && e.mastered) return false;
+        if (state.nbFilterStatus === "mastered" && !e.mastered) return false;
+        if (state.nbFilterSim !== "Todos" && e.simTitle !== state.nbFilterSim) return false;
+        if (state.nbFilterDisc !== "Todas" && q.disciplina !== state.nbFilterDisc) return false;
+        if (state.nbFilterReason !== "Todos" && e.reason !== state.nbFilterReason) return false;
+        if (state.nbSearch.trim()) {
+          const t = state.nbSearch.toLowerCase();
+          if (!`${q.enunciado} ${q.topico} ${q.comentario} ${q.macete} ${e.note}`.toLowerCase().includes(t)) return false;
+        }
+        return true;
+      });
+
+      const cards = filtered.map(e => {
+        const q = getQuestionByUid(e.uid);
+        const topCls = q.disciplina === "Língua Portuguesa" ? "lp" : q.disciplina === "Matemática" ? "mat" : "ct";
+        const pillCls = q.disciplina === "Língua Portuguesa" ? "pill-lp" : q.disciplina === "Matemática" ? "pill-mat" : "pill-ct";
+        const uText = e.userAnswer === null ? "Deixada em branco" : `${LETTERS[e.userAnswer]}) ${q.alternativas[e.userAnswer]}`;
+        return `
+          <article class="error-card">
+            <div class="error-card-top ${topCls}">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill ${pillCls}">${q.disciplina}</span>
+                <strong style="font-size:13.5px;color:var(--navy);">${q.topico}</strong>
+                <span style="font-size:12px;color:var(--text-light);">• ${e.simTitle} (${e.updatedAt})</span>
+              </div>
+              <button class="btn btn-sm no-print ${e.mastered ? "" : "btn-success"}" onclick="toggleMastered('${e.uid}')">
+                ${e.mastered ? "Reabrir" : "Marcar como Dominada ✓"}
+              </button>
+            </div>
+            <div class="error-card-body">
+              <div style="font-size:14.5px;margin-bottom:10px;">${q.enunciado}</div>
+              <div class="compare-grid">
+                <div class="ans-box wrong"><strong>Sua resposta:</strong><br/>${uText}</div>
+                <div class="ans-box right"><strong>Gabarito oficial:</strong><br/>${LETTERS[q.gabarito]}) ${q.alternativas[q.gabarito]}</div>
+              </div>
+              <div class="comment-box"><strong>Comentário:</strong> ${q.comentario}</div>
+              <div class="macete-box"><strong>💡 Macete / Regra de Ouro:</strong> ${q.macete}</div>
+              <div style="margin-top:12px;">
+                <div style="font-size:12px;font-weight:700;color:var(--navy);">Motivo do erro:</div>
+                <div class="reason-chips">
+                  ${ERROR_REASONS.map(r => `<button class="reason-chip ${e.reason === r ? "active" : ""}" onclick="setErrorReason('${e.uid}','${r}')">${r}</button>`).join("")}
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <label style="font-size:12px;font-weight:700;color:var(--navy);">Minha Anotação:</label>
+                <textarea class="note-textarea" placeholder="Escreva seu resumo para não errar novamente..." oninput="saveErrorNote('${e.uid}', this.value)">${e.note || ""}</textarea>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("view-notebook").innerHTML = `
+        <div class="notebook-header">
+          <div>
+            <span style="font-size:11.5px;font-weight:700;opacity:0.85;">CADERNO UNIFICADO • TODOS OS 60 SIMULADOS</span>
+            <h2 style="font-size:22px;margin:4px 0;">Caderno de Erros Interativo</h2>
+            <p style="font-size:13.5px;opacity:0.92;">${pending} pendente(s) • ${mastered} dominado(s) • Taxa de domínio: <strong>${domPct}%</strong></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-success btn-sm" onclick="startErrorReviewExam()" ${pending ? "" : "disabled"}>Refazer ${pending} Erro(s)</button>
+            <button class="btn btn-sm" style="background:#fff;color:var(--navy);" onclick="window.print()">Imprimir / Salvar PDF</button>
+          </div>
+        </div>
+
+        <div class="notebook-filters no-print">
+          <button class="filter-pill ${state.nbFilterStatus === "pending" ? "active" : ""}" onclick="setNbFilter('status','pending')">Pendentes (${pending})</button>
+          <button class="filter-pill ${state.nbFilterStatus === "mastered" ? "active" : ""}" onclick="setNbFilter('status','mastered')">Dominadas (${mastered})</button>
+          <select onchange="setNbFilter('sim', this.value)">
+            ${simOptions.map(s => `<option value="${s}" ${state.nbFilterSim === s ? "selected" : ""}>${s === "Todos" ? "Todos os simulados" : s}</option>`).join("")}
+          </select>
+          <select onchange="setNbFilter('disc', this.value)">
+            <option value="Todas" ${state.nbFilterDisc === "Todas" ? "selected" : ""}>Todas as disciplinas</option>
+            <option value="Língua Portuguesa" ${state.nbFilterDisc === "Língua Portuguesa" ? "selected" : ""}>Língua Portuguesa</option>
+            <option value="Matemática" ${state.nbFilterDisc === "Matemática" ? "selected" : ""}>Matemática</option>
+            <option value="Conhecimentos Técnicos" ${state.nbFilterDisc === "Conhecimentos Técnicos" ? "selected" : ""}>Conhecimentos Técnicos</option>
+          </select>
+          <select onchange="setNbFilter('reason', this.value)">
+            <option value="Todos" ${state.nbFilterReason === "Todos" ? "selected" : ""}>Todos os motivos</option>
+            ${ERROR_REASONS.map(r => `<option value="${r}" ${state.nbFilterReason === r ? "selected" : ""}>${r}</option>`).join("")}
+          </select>
+          <input type="search" placeholder="Buscar..." value="${state.nbSearch}" oninput="setNbFilter('search', this.value)" style="flex:1;min-width:160px;" />
+        </div>
+
+        ${cards || `<div class="card" style="text-align:center;padding:38px 20px;color:var(--text-muted);">
+          <h3 style="color:var(--navy);margin-bottom:6px;">${all.length ? "Nenhum erro neste filtro" : "Seu Caderno de Erros está limpo!"}</h3>
+          <p style="font-size:13.5px;margin-bottom:14px;">Finalize um simulado para alimentar automaticamente seu caderno com comentários e macetes.</p>
+          <button class="btn btn-primary btn-sm" onclick="navigate('home')">Ir para os Simulados</button>
+        </div>`}
+      `;
+    }
+
+    function setNbFilter(type, val) {
+      if (type === "status") state.nbFilterStatus = val;
+      if (type === "sim") state.nbFilterSim = val;
+      if (type === "disc") state.nbFilterDisc = val;
+      if (type === "reason") state.nbFilterReason = val;
+      if (type === "search") state.nbSearch = val;
+      renderNotebook();
+    }
+    function toggleMastered(uid) {
+      if (!state.errors[uid]) return;
+      state.errors[uid].mastered = !state.errors[uid].mastered;
+      saveJSON(STORAGE_KEYS.ERRORS, state.errors);
+      updateErrorBadge();
+      renderNotebook();
+    }
+    function setErrorReason(uid, r) {
+      if (!state.errors[uid]) return;
+      state.errors[uid].reason = state.errors[uid].reason === r ? "" : r;
+      saveJSON(STORAGE_KEYS.ERRORS, state.errors);
+      renderNotebook();
+    }
+    function saveErrorNote(uid, txt) {
+      if (!state.errors[uid]) return;
+      state.errors[uid].note = txt;
+      saveJSON(STORAGE_KEYS.ERRORS, state.errors);
+    }
+
+    function renderStats() {
+      const agg = { "Língua Portuguesa": { c: 0, t: 0 }, "Matemática": { c: 0, t: 0 }, "Conhecimentos Técnicos": { c: 0, t: 0 } };
+      state.history.forEach(h => {
+        Object.entries(h.byDisc || {}).forEach(([d, v]) => { if (agg[d]) { agg[d].c += v.correct; agg[d].t += v.total; } });
+      });
+
+      const bars = Object.entries(agg).map(([d, v]) => {
+        const p = v.t ? Math.round((v.c / v.t) * 100) : 0;
+        return `<div class="bar-row"><div class="bar-label"><span>${d}</span><span>${v.t ? `${v.c}/${v.t} (${p}%)` : "Sem dados"}</span></div><div class="progress-bar"><div class="progress-fill" style="width:${p}%"></div></div></div>`;
+      }).join("");
+
+      const rows = state.history.map(h => `
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid var(--border);"><strong>${h.title}</strong><div style="font-size:12px;color:var(--text-light);">${h.date}</div></td>
+          <td style="padding:10px;border-bottom:1px solid var(--border);font-weight:700;">${h.correct}/${h.total} (${h.pct}%)</td>
+          <td style="padding:10px;border-bottom:1px solid var(--border);"><span class="pill ${h.passed ? "pill-success" : "pill-danger"}">${h.passed ? "Aprovado ✓" : "Reprovado"}</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("view-stats").innerHTML = `
+        <div class="card" style="margin-bottom:18px;">
+          <h2 style="color:var(--navy);font-size:19px;margin-bottom:14px;">Desempenho Acumulado por Disciplina</h2>
+          ${bars}
+        </div>
+        <div class="card">
+          <h3 style="color:var(--navy);font-size:16px;margin-bottom:12px;">Histórico de Simulados (${state.history.length})</h3>
+          ${state.history.length ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13.5px;"><thead><tr style="text-align:left;background:#F8FAFC;color:var(--navy);"><th style="padding:10px;border-bottom:1px solid var(--border);">Simulado</th><th style="padding:10px;border-bottom:1px solid var(--border);">Nota</th><th style="padding:10px;border-bottom:1px solid var(--border);">Status</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p style="font-size:13.5px;color:var(--text-light);">Nenhum simulado concluído ainda.</p>`}
+        </div>
+      `;
+    }
+
+    function openLoaderModal() {
+      showModal({
+        title: "⚙️ Gestão Modular de Simulados & Publicação",
+        html: `
+          <p>A <strong>AProve</strong> suporta carregamento imediato de novos simulados (02 a 60) sem alterar o código da plataforma.</p>
+          <div class="drop-zone">
+            <strong style="color:var(--navy);display:block;margin-bottom:6px;">Importar arquivo de simulado (.json ou .js)</strong>
+            <input type="file" id="batch-file-input" accept=".json,.js" multiple onchange="handleBatchFiles(this.files)" style="font-size:12.5px;" />
+            <div id="batch-feedback" style="font-size:12.5px;margin-top:8px;color:var(--primary);font-weight:600;"></div>
+          </div>
+          <div style="margin-top:14px;">
+            <strong style="font-size:13px;color:var(--navy);">Como usar a pasta <code>simulados/</code> (carregamento automático):</strong>
+            <ol style="font-size:12.5px;color:var(--text-muted);padding-left:18px;margin-top:6px;">
+              <li>Salve este arquivo como <strong>index.html</strong> e crie a pasta <strong>simulados/</strong> ao lado dele.</li>
+              <li>Coloque os arquivos gerados lá dentro: <code>simulados/sim02.js</code>, <code>simulados/sim03.js</code>... até <code>sim60.js</code>.</li>
+              <li>Envie a pasta/arquivos no GitHub ou no Netlify — os simulados são detectados automaticamente!</li>
+              <li>Compartilhe o link gerado: cada aluno terá seu próprio progresso e Caderno de Erros salvos no navegador.</li>
+            </ol>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+            <button class="btn btn-sm" onclick="exportStudentBackup()">Exportar Backup (.json)</button>
+            <button class="btn btn-danger-outline btn-sm" onclick="clearAllStudentData()">Limpar Dados Locais</button>
+          </div>
+        `,
+        confirmText: "Fechar",
+        cancelText: null
+      });
+    }
+
+    function handleBatchFiles(files) {
+      const fb = document.getElementById("batch-feedback");
+      if (!files || !files.length) return;
+      let loaded = 0;
+      const customBank = loadJSON(STORAGE_KEYS.CUSTOM_BANK, {});
+
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const content = ev.target.result;
+            if (file.name.endsWith(".json")) {
+              const parsed = JSON.parse(content);
+              const list = Array.isArray(parsed) ? parsed : [parsed];
+              list.forEach(item => {
+                if (item.id && (item.questoes || item.questions)) {
+                  window.registrarSimulado(item.id, item);
+                  customBank[item.id] = item;
+                  loaded++;
+                }
+              });
+            } else if (file.name.endsWith(".js")) {
+              const prevOrig = window.registrarSimulado;
+              window.registrarSimulado = function(a, b) {
+                const isObj = typeof a === "object" && a !== null;
+                const sId = isObj ? Number(a.id) : Number(a);
+                const sPayload = isObj ? a : b;
+                if (sId && sPayload) {
+                  customBank[sId] = sPayload;
+                  loaded++;
+                }
+                return prevOrig(a, b);
+              };
+              new Function(content)();
+              window.registrarSimulado = prevOrig;
+            }
+            saveJSON(STORAGE_KEYS.CUSTOM_BANK, customBank);
+            if (fb) fb.textContent = `✓ ${loaded} simulado(s) carregado(s) e liberado(s) com sucesso!`;
+            renderHome();
+          } catch (err) {
+            if (fb) fb.textContent = `Erro ao ler ${file.name}: verifique o formato.`;
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function exportStudentBackup() {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        errors: state.errors,
+        history: state.history
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "aprove-ibge-backup.json";
+      a.click();
+    }
+
+    function clearAllStudentData() {
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_EXAMS);
+      localStorage.removeItem(STORAGE_KEYS.ERRORS);
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      state.activeExams = {};
+      state.errors = {};
+      state.history = [];
+      updateErrorBadge();
+      document.getElementById("modal-root").classList.add("hidden");
+      navigate("home");
+    }
+
+    const SVG_BAR_S1 = `
+      <div class="svg-chart-wrap">
+        <svg viewBox="0 0 460 205" width="100%" role="img" aria-label="Estabelecimentos visitados por dia">
+          <text x="230" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2D52">Estabelecimentos Visitados na Semana</text>
+          <line x1="48" y1="168" x2="430" y2="168" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="48" y1="35" x2="48" y2="168" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="40" y="172" text-anchor="end" font-size="11" fill="#64748B">0</text>
+          <text x="40" y="112" text-anchor="end" font-size="11" fill="#64748B">10</text>
+          <text x="40" y="52" text-anchor="end" font-size="11" fill="#64748B">20</text>
+          <rect x="70" y="84" width="44" height="84" rx="4" fill="#1D5FD1"/><text x="92" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2D52">14</text><text x="92" y="186" text-anchor="middle" font-size="11" fill="#334155">Seg</text>
+          <rect x="142" y="60" width="44" height="108" rx="4" fill="#1D5FD1"/><text x="164" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2D52">18</text><text x="164" y="186" text-anchor="middle" font-size="11" fill="#334155">Ter</text>
+          <rect x="214" y="96" width="44" height="72" rx="4" fill="#1D5FD1"/><text x="236" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2D52">12</text><text x="236" y="186" text-anchor="middle" font-size="11" fill="#334155">Qua</text>
+          <rect x="286" y="48" width="44" height="120" rx="4" fill="#0F2D52"/><text x="308" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2D52">20</text><text x="308" y="186" text-anchor="middle" font-size="11" fill="#334155">Qui</text>
+          <rect x="358" y="72" width="44" height="96" rx="4" fill="#1D5FD1"/><text x="380" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2D52">16</text><text x="380" y="186" text-anchor="middle" font-size="11" fill="#334155">Sex</text>
+        </svg>
+      </div>
+    `;
+
+    window.registrarSimulado(1, {
+      textos: {
+        T1: {
+          title: "O campo em transformação: tradição, tecnologia e memória rural",
+          source: "Texto inédito elaborado no padrão Fundação Cesgranrio — AProve.",
+          paragraphs: [
+            "Durante décadas, a imagem do trabalho rural no Brasil esteve associada quase exclusivamente ao esforço manual e ao saber transmitido de pais para filhos. Embora essa herança continue viva em milhões de propriedades, o campo brasileiro passou por mudanças profundas nas últimas décadas, incorporando recursos tecnológicos que alteraram a rotina de quem produz alimentos.",
+            "Atualmente, pequenos, médios e grandes produtores recorrem a ferramentas que vão desde aplicativos de previsão do tempo até imagens de satélite usadas para acompanhar o desenvolvimento das lavouras. Tais recursos ajudam a reduzir desperdícios de água e insumos, tornando a produção mais eficiente e menos vulnerável às oscilações climáticas.",
+            "Apesar dos avanços, a modernização não chegou de maneira uniforme a todas as regiões do país. Em muitas localidades afastadas, o acesso à internet de qualidade ainda é limitado, e o custo de equipamentos modernos impede que agricultores familiares adotem determinadas inovações. Por isso, especialistas defendem políticas públicas que ampliem a assistência técnica e o crédito rural.",
+            "Além do aspecto econômico, a atividade agropecuária exerce papel central na preservação ambiental. Práticas como o manejo sustentável de matas nativas, a rotação de culturas e a proteção de nascentes demonstram que é possível conciliar produção de alimentos e conservação dos recursos naturais.",
+            "Conhecer essa realidade diversa exige levantamentos estatísticos periódicos e confiáveis. Somente com dados atualizados sobre quem produz, o que se cultiva e em quais condições se trabalha no campo é possível planejar estradas, escolas rurais, programas de apoio e ações de sustentabilidade para todo o país."
+          ]
+        },
+        T2: {
+          title: "O olhar atento no trabalho cotidiano e o valor dos dados",
+          source: "Texto inédito elaborado no padrão Fundação Cesgranrio — AProve.",
+          paragraphs: [
+            "Muitas pessoas acreditam que as estatísticas interessam apenas a economistas, pesquisadores ou governantes. No entanto, os números levantados em pesquisas oficiais influenciam decisões simples do dia a dia, desde a definição de linhas de transporte público até a construção de postos de saúde e escolas em bairros que cresceram rapidamente.",
+            "Quando uma instituição pública realiza um censo, ela não reúne apenas quantidades frias em tabelas. Cada dado coletado traduz histórias reais de famílias, trabalhadores e produtores que vivem em regiões muito diferentes entre si. Sem esse retrato fiel, o poder público corre o risco de investir recursos onde a demanda é menor e deixar desassistidas comunidades inteiras.",
+            "Para que as informações sejam confiáveis, o sigilo estatístico é um princípio indispensável. Quando o cidadão sabe que seus dados individuais são protegidos por lei e divulgados apenas de forma agregada, sente-se mais seguro para responder com sinceridade às entrevistas.",
+            "Em um mundo marcado pelo excesso de informações imprecisas nas redes sociais, a produção técnica e transparente de dados públicos torna-se ainda mais valiosa. Ela oferece uma base sólida para o debate democrático e permite que a sociedade cobre resultados com fundamento na realidade."
+          ]
+        }
+      },
+      questoes: [
+        { id: 1, disciplina: "Língua Portuguesa", topico: "Compreensão de Texto", passage: "T1", enunciado: "De acordo com o Texto I, a modernização da agricultura brasileira", alternativas: ["eliminou completamente o saber tradicional transmitido entre gerações nas propriedades rurais.", "alcançou todas as regiões do país de forma homogênea graças ao baixo custo dos equipamentos.", "trouxe ferramentas que aumentam a eficiência produtiva, embora ainda haja desigualdade no acesso.", "mostrou-se incompatível com práticas voltadas à conservação de matas nativas e nascentes.", "dispensou a necessidade de levantamentos estatísticos periódicos para o planejamento público."], gabarito: 2, comentario: "Os parágrafos 2 e 3 afirmam que as novas ferramentas reduzem desperdícios e tornam a produção mais eficiente, mas a modernização não chegou de maneira uniforme devido a limites de internet e custos.", macete: "Na Cesgranrio, desconfie de alternativas com termos absolutos como 'eliminou completamente' ou 'todas as regiões'." },
+        { id: 2, disciplina: "Língua Portuguesa", topico: "Ordem das Ideias", passage: "T1", enunciado: "De acordo com a ordem das ideias no Texto I, antes de destacar o papel da atividade agropecuária na preservação ambiental (parágrafo 4), o autor", alternativas: ["defende a realização de censos periódicos para planejar estradas e escolas rurais.", "aponta obstáculos que impedem a adoção uniforme de novas tecnologias no campo.", "cita a proteção de nascentes como exemplo de manejo sustentável.", "conclui que os dados estatísticos garantem ações de sustentabilidade.", "afirma que a rotação de culturas substitui o crédito rural."], gabarito: 1, comentario: "No parágrafo 3 (imediatamente anterior ao 4), o autor trata da limitação de internet e do custo dos equipamentos como obstáculos à modernização uniforme.", macete: "Em questões de 'antes de X / depois de X', localize o parágrafo citado e confira o parágrafo vizinho." },
+        { id: 3, disciplina: "Língua Portuguesa", topico: "Coesão Referencial", passage: "T1", enunciado: "No segundo parágrafo do Texto I, a expressão \"Tais recursos\" retoma", alternativas: ["\"pequenos, médios e grandes produtores\".", "\"desperdícios de água e insumos\".", "\"oscilações climáticas\".", "\"aplicativos de previsão do tempo\" e \"imagens de satélite\".", "\"políticas públicas\" e \"crédito rural\"."], gabarito: 3, comentario: "'Tais recursos' retoma as ferramentas tecnológicas citadas no período imediatamente anterior.", macete: "Pronomes demonstrativos (esse, tal, isso) retomam o núcleo coerente do período anterior." },
+        { id: 4, disciplina: "Língua Portuguesa", topico: "Conjunções", passage: "T1", enunciado: "Em \"Embora essa herança continue viva em milhões de propriedades, o campo brasileiro passou por mudanças profundas\" (parágrafo 1), o vocábulo \"Embora\" estabelece relação de", alternativas: ["concessão.", "causalidade.", "condição.", "conclusão.", "finalidade."], gabarito: 0, comentario: "'Embora' é conjunção subordinativa concessiva, admitindo um fato contrário que não impede a oração principal.", macete: "Concessivas clássicas: embora, ainda que, mesmo que, apesar de." },
+        { id: 5, disciplina: "Língua Portuguesa", topico: "Sinônimos no Contexto", passage: "T1", enunciado: "No trecho \"tornando a produção mais eficiente e menos vulnerável às oscilações climáticas\" (parágrafo 2), a palavra \"vulnerável\" tem sentido equivalente a", alternativas: ["independente.", "resistente.", "adaptada.", "exposta.", "distante."], gabarito: 3, comentario: "'Vulnerável' significa suscetível ou exposta a danos provocados por variações climáticas.", macete: "Substitua a palavra na frase original para conferir se o sentido permanece intacto." },
+        { id: 6, disciplina: "Língua Portuguesa", topico: "Crase", passage: "T1", enunciado: "Assinale a alternativa em que o acento grave indicativo de crase está empregado de acordo com a norma-padrão.", alternativas: ["O acesso à internet de qualidade ainda é limitado em áreas rurais.", "Os agricultores recorreram à equipamentos modernos para irrigar a lavoura.", "O programa visa à ampliar a assistência técnica nas propriedades familiares.", "A pesquisa foi realizada à partir de dados coletados em todo o país.", "Os produtores entregaram relatórios à uma cooperativa regional."], gabarito: 0, comentario: "'Acesso à internet' reúne preposição 'a' + artigo 'a' antes de substantivo feminino. As demais trazem crase proibida antes de masculino, verbo e artigo indefinido.", macete: "Crase proibida antes de palavra masculina, verbo no infinitivo e 'um/uma'." },
+        { id: 7, disciplina: "Língua Portuguesa", topico: "Uso da Vírgula", passage: "T1", enunciado: "Considerando as regras de pontuação da norma-padrão, o uso da vírgula está correto em:", alternativas: ["Os produtores rurais, precisam de informações confiáveis para planejar a safra.", "A assistência técnica, é fundamental para fortalecer a agricultura familiar.", "Em muitas localidades afastadas, o acesso à internet ainda é limitado.", "Especialistas defendem, políticas públicas voltadas ao crédito rural.", "A rotação de culturas contribui, para a conservação do solo."], gabarito: 2, comentario: "Na alternativa C, a vírgula separa o adjunto adverbial de lugar deslocado no início da oração. As demais separam sujeito/verbo ou verbo/complemento.", macete: "Nunca separe sujeito de verbo nem verbo de complemento direto com uma vírgula." },
+        { id: 8, disciplina: "Língua Portuguesa", topico: "Concordância Verbal", passage: "T1", enunciado: "De acordo com a norma-padrão, a concordância verbal está correta em:", alternativas: ["Houveram muitas mudanças tecnológicas no campo brasileiro.", "Fazem duas décadas que a agricultura familiar recebe esse apoio.", "Existe diversas ferramentas digitais utilizadas pelos produtores.", "Exigem-se levantamentos estatísticos periódicos para planejar políticas públicas.", "A maioria dos equipamentos modernos possuem custo elevado."], gabarito: 3, comentario: "Com 'se' apassivador, o verbo concorda com o sujeito paciente ('levantamentos'). 'Haver' (existir) e 'fazer' (tempo) são impessoais e ficam no singular.", macete: "'Haver' = existir não vai ao plural ('Houve mudanças'). Com 'se' + VTD, concorda com o sujeito." },
+        { id: 9, disciplina: "Língua Portuguesa", topico: "Compreensão de Texto", passage: "T2", enunciado: "No Texto II, o sigilo estatístico é apresentado como um princípio que", alternativas: ["impede a divulgação de resultados agregados sobre a população brasileira.", "encoraja o cidadão a fornecer respostas sinceras durante as entrevistas.", "restringe o uso das pesquisas oficiais apenas a economistas e governantes.", "substitui a necessidade de realizar censos em comunidades distantes.", "permite a publicação dos dados individuais para conferência pública."], gabarito: 1, comentario: "O parágrafo 3 afirma que a proteção legal dos dados individuais faz o cidadão sentir-se mais seguro para responder com sinceridade.", macete: "Sigilo estatístico protege o indivíduo e divulga apenas dados agregados." },
+        { id: 10, disciplina: "Língua Portuguesa", topico: "Tipologia Textual", passage: "T2", enunciado: "Quanto à tipologia textual predominante, o Texto II classifica-se como", alternativas: ["narrativo, pois relata a trajetória pessoal de um recenseador em campo.", "injuntivo, pois apresenta instruções passo a passo para preencher um questionário.", "descritivo, pois enumera apenas características físicas de bairros urbanos.", "dissertativo-expositivo, pois explica e analisa a relevância das pesquisas oficiais.", "poético, pois prioriza rimas e jogos sonoros para emocionar o leitor."], gabarito: 3, comentario: "O texto expõe conceitos e argumentos sobre o valor das estatísticas públicas na sociedade.", macete: "Expositivo/Dissertativo explica e analisa ideias; Narrativo conta história; Injuntivo dá instruções." },
+        { id: 11, disciplina: "Língua Portuguesa", topico: "Reescrita / Conjunções", passage: "T2", enunciado: "No primeiro parágrafo do Texto II, em \"No entanto, os números levantados em pesquisas oficiais influenciam decisões simples\", a expressão \"No entanto\" pode ser substituída, sem perda de sentido, por", alternativas: ["Portanto.", "Contudo.", "Porquanto.", "Consequentemente.", "À medida que."], gabarito: 1, comentario: "'No entanto' e 'contudo' são conectivos adversativos (ideia de oposição).", macete: "Adversativas equivalentes: mas, porém, contudo, todavia, entretanto, no entanto." },
+        { id: 12, disciplina: "Língua Portuguesa", topico: "Acentuação Gráfica", passage: "T2", enunciado: "De acordo com as regras vigentes de acentuação gráfica, todas as palavras estão corretamente acentuadas em:", alternativas: ["estatística — público — vêm", "público — vôo — saúde", "crêem — famílias — número", "idéia — relatório — país", "dêem — técnico — município"], gabarito: 0, comentario: "'Estatística' e 'público' são proparoxítonas; 'vêm' leva circunflexo no plural. Após o Acordo Ortográfico, 'voo', 'creem', 'ideia' e 'deem' não têm acento.", macete: "Sem acento pós-Acordo: voo, creem, leem, deem, ideia. Mantêm acento no plural: têm e vêm." },
+        { id: 13, disciplina: "Língua Portuguesa", topico: "Ortografia e Parônimos", passage: "T2", enunciado: "Assinale a alternativa que completa corretamente a lacuna: \"O relatório divulgado pelo instituto trata _______ da distribuição de escolas nos municípios.\"", alternativas: ["há cerca", "a cerca", "acerca", "cerca", "à cerca"], gabarito: 2, comentario: "'Acerca de' equivale a 'sobre / a respeito de'.", macete: "Acerca de = sobre; Há cerca de = faz aproximadamente; A cerca de = distância/futuro." },
+        { id: 14, disciplina: "Língua Portuguesa", topico: "Regência Verbal", passage: "T2", enunciado: "Assinale a frase em que a regência verbal atende integralmente à norma-padrão.", alternativas: ["Os moradores assistiram o debate sobre o censo no auditório municipal.", "A equipe obedeceu os procedimentos previstos no manual de campo.", "O instituto visou ao aprimoramento das estatísticas nacionais.", "Os pesquisadores preferem dados atualizados do que estimativas antigas.", "O recenseador chegou no posto censitário antes das oito horas."], gabarito: 2, comentario: "'Visar' (objetivar) exige preposição 'a' (visou ao). Os demais pedem: assistir a, obedecer a, preferir X a Y, chegar a.", macete: "Regências clássicas: assistir A, obedecer A, visar A, preferir X A Y, chegar A." },
+        { id: 15, disciplina: "Língua Portuguesa", topico: "Classes de Palavras", passage: "T2", enunciado: "No trecho \"Ela oferece uma base sólida para o debate democrático\" (parágrafo 4), a palavra \"sólida\" classifica-se morfologicamente como", alternativas: ["substantivo.", "advérbio.", "verbo.", "adjetivo.", "preposição."], gabarito: 3, comentario: "'Sólida' qualifica o substantivo 'base', sendo portanto um adjetivo.", macete: "Adjetivo acompanha e qualifica o substantivo, concordando com ele." },
+
+        { id: 16, disciplina: "Matemática", topico: "Números Inteiros / MMC", enunciado: "Em um posto censitário, três equipes entregam relatórios em intervalos fixos: a equipe A a cada 6 dias, a equipe B a cada 8 dias e a equipe C a cada 12 dias. Se todas entregaram juntas no dia 3 de maio, a próxima data em que voltarão a coincidir será", alternativas: ["19 de maio.", "23 de maio.", "27 de maio.", "29 de maio.", "31 de maio."], gabarito: 2, comentario: "MMC(6, 8, 12) = 24 dias. 3 + 24 = 27 de maio.", macete: "Encontros periódicos ('quando coincidem novamente?') = MMC." },
+        { id: 17, disciplina: "Matemática", topico: "Frações Sucessivas", enunciado: "Um produtor gastou 1/4 da água de um reservatório cheio no primeiro dia e 1/3 do volume restante no segundo dia. Sabendo que ainda permaneceram 1.800 litros, a capacidade total do reservatório, em litros, é", alternativas: ["2.700", "3.200", "3.600", "4.000", "4.500"], gabarito: 2, comentario: "Sobram 3/4; no 2º dia gasta 1/3 de 3/4 = 1/4. Total gasto = 2/4 = 1/2. Logo, 1.800 L = metade → total = 3.600 L.", macete: "Calcule sempre quanto SOBRA após a 1ª fração antes de aplicar a fração do restante." },
+        { id: 18, disciplina: "Matemática", topico: "Regra de Três Inversa", enunciado: "Em um município, 12 recenseadores concluem a coleta de um conjunto de setores em 15 dias. Se a equipe for reforçada para 18 recenseadores, mantendo o mesmo ritmo, o serviço será concluído em", alternativas: ["8 dias.", "9 dias.", "10 dias.", "12 dias.", "22 dias."], gabarito: 2, comentario: "Grandezas inversamente proporcionais: 18 × x = 12 × 15 → 18x = 180 → x = 10 dias.", macete: "Regra de três inversa (trabalhadores × tempo): multiplique em linha reta." },
+        { id: 19, disciplina: "Matemática", topico: "Porcentagem Sucessiva", enunciado: "Um insumo custava R$ 400,00 em janeiro. Em fevereiro sofreu aumento de 20% e, em março, teve desconto de 10% sobre o preço de fevereiro. Em relação a janeiro, o valor final representa", alternativas: ["aumento de 8%.", "aumento de 10%.", "aumento de 12%.", "desconto de 8%.", "desconto de 10%."], gabarito: 0, comentario: "400 × 1,20 = 480; 480 × 0,90 = 432. Aumento de 32 sobre 400 = 8%.", macete: "Multiplique os fatores: 1,20 × 0,90 = 1,08 (+8%)." },
+        { id: 20, disciplina: "Matemática", topico: "Sistema do 1º Grau", enunciado: "Em uma primeira compra foram adquiridos 3 cadernos e 2 canetas por R$ 46,00. Na segunda, compraram-se 2 cadernos e 4 canetas dos mesmos modelos por R$ 44,00. O preço de um caderno supera o de uma caneta em", alternativas: ["R$ 5,00.", "R$ 6,00.", "R$ 7,00.", "R$ 8,00.", "R$ 9,00."], gabarito: 2, comentario: "3c + 2k = 46 e c + 2k = 22 → 2c = 24 → c = 12; k = 5. Diferença: 12 - 5 = R$ 7,00.", macete: "Leia o comando final: a Cesgranrio costuma pedir a diferença ou soma entre os itens." },
+        { id: 21, disciplina: "Matemática", topico: "Conversão de Hectares para km²", enunciado: "Sabendo que 1 hectare (ha) equivale a 10.000 m² e que 1 km² equivale a 1.000.000 m², uma propriedade rural de 350 hectares possui, em quilômetros quadrados, área igual a", alternativas: ["0,35 km².", "3,5 km².", "35 km².", "350 km².", "0,035 km²."], gabarito: 1, comentario: "Como 1 km² = 100 ha, 350 / 100 = 3,5 km².", macete: "1 km² = 100 ha. De ha para km², divida por 100." },
+        { id: 22, disciplina: "Matemática", topico: "Proporção e Medidas de Tempo", enunciado: "Um recenseador realiza 12 entrevistas completas em 4 horas contínuas. Mantendo esse ritmo, em um turno reduzido de 2 horas e 30 minutos, o número máximo de entrevistas completas que conseguirá realizar é", alternativas: ["6.", "7.", "8.", "9.", "10."], gabarito: 1, comentario: "240 min / 12 = 20 min por entrevista. Em 150 min: 150 / 20 = 7,5 → máximo de 7 completas.", macete: "Converta tudo para minutos e descarte a parte decimal quando pedir tarefas 'completas'." },
+        { id: 23, disciplina: "Matemática", topico: "Perímetro de Retângulo", enunciado: "Um agricultor cercará um terreno retangular com 80 m de comprimento e largura igual à metade do comprimento. Se a cerca terá 3 voltas completas de arame, a quantidade mínima de arame necessária, em metros, será", alternativas: ["240.", "480.", "600.", "720.", "960."], gabarito: 3, comentario: "Perímetro = 2 × (80 + 40) = 240 m. Em 3 voltas: 240 × 3 = 720 m.", macete: "Multiplique o perímetro pelo número de voltas de arame." },
+        { id: 24, disciplina: "Matemática", topico: "Volume e Capacidade (Litros)", enunciado: "Uma caixa d'água em formato de paralelepípedo reto-retângulo mede 2,5 m × 2 m × 1,2 m. Sabendo que 1 m³ equivale a 1.000 litros e que está com 75% de sua capacidade, o volume armazenado é de", alternativas: ["3.600 litros.", "4.200 litros.", "4.500 litros.", "5.400 litros.", "6.000 litros."], gabarito: 2, comentario: "V = 2,5 × 2 × 1,2 = 6 m³ = 6.000 L. 75% de 6.000 = 4.500 L.", macete: "1 m³ = 1.000 L. Calcule em m³, multiplique por 1.000 e aplique a porcentagem." },
+        { id: 25, disciplina: "Matemática", topico: "Tabelas e Sistema Monetário", enunciado: "A tabela mostra compras de um posto censitário:<table><thead><tr><th>Item</th><th>Preço unitário</th><th>Qtd</th></tr></thead><tbody><tr><td>Prancheta</td><td>R$ 18,50</td><td>4</td></tr><tr><td>Bloco de notas</td><td>R$ 9,20</td><td>6</td></tr><tr><td>Caixa de lápis</td><td>R$ 14,40</td><td>2</td></tr></tbody></table>Pagando com uma cédula de R$ 200,00, o troco recebido foi", alternativas: ["R$ 38,00.", "R$ 42,00.", "R$ 44,00.", "R$ 48,00.", "R$ 52,00."], gabarito: 1, comentario: "74,00 + 55,20 + 28,80 = 158,00. Troco = 200 - 158 = R$ 42,00.", macete: "Agrupe os centavos (0,20 + 0,80 = 1,00) para ganhar velocidade." },
+        { id: 26, disciplina: "Matemática", topico: "Gráficos e Média Aritmética", enunciado: `O gráfico mostra os estabelecimentos visitados de segunda a sexta-feira: ${SVG_BAR_S1} A média aritmética diária nesses cinco dias foi`, alternativas: ["14.", "15.", "16.", "17.", "18."], gabarito: 2, comentario: "(14 + 18 + 12 + 20 + 16) / 5 = 80 / 5 = 16.", macete: "Agrupe pares que fecham dezenas: (14+16) + (18+12) + 20 = 80." },
+        { id: 27, disciplina: "Matemática", topico: "Estatística — Mediana", enunciado: "As áreas, em hectares, de sete sítios recenseados em um setor foram: 12, 8, 25, 15, 10, 18 e 15. A mediana das áreas desses sete sítios é", alternativas: ["12 ha.", "14 ha.", "15 ha.", "16 ha.", "18 ha."], gabarito: 2, comentario: "Ordem crescente: 8, 10, 12, [15], 15, 18, 25. Termo central = 15 ha.", macete: "Sempre ordene os dados antes de achar a mediana." },
+        { id: 28, disciplina: "Matemática", topico: "Escala Cartográfica", enunciado: "No mapa de um setor censitário rural na escala 1:50.000, a distância em linha reta entre duas fazendas mede 6 cm. A distância real entre elas é de", alternativas: ["1,5 km.", "2,5 km.", "3,0 km.", "6,0 km.", "30,0 km."], gabarito: 2, comentario: "6 × 50.000 = 300.000 cm = 3.000 m = 3,0 km.", macete: "De cm para km, corte 5 zeros! Na escala 1:50.000, 1 cm = 0,5 km." },
+        { id: 29, disciplina: "Matemática", topico: "Visualização Espacial / Planificação", enunciado: "Uma caixa fechada tem formato de cubo de aresta 5 cm. Ao desmontá-la totalmente (planificação), a área total de papelão correspondente às suas faces é", alternativas: ["100 cm².", "125 cm².", "150 cm².", "175 cm².", "200 cm²."], gabarito: 2, comentario: "6 faces × (5 × 5) = 6 × 25 = 150 cm².", macete: "Planificação de cubo = 6 × a² (não confunda com volume a³)." },
+        { id: 30, disciplina: "Matemática", topico: "Razão e Proporção", enunciado: "Em certo setor, a razão entre estabelecimentos de agricultura familiar e de agricultura patronal é de 5 para 2. Havendo 35 estabelecimentos de agricultura familiar, o total de estabelecimentos (familiar + patronal) é", alternativas: ["42.", "45.", "49.", "54.", "56."], gabarito: 2, comentario: "5 partes = 35 → 1 parte = 7. Total = 7 partes = 7 × 7 = 49.", macete: "Ache 1 parte e multiplique pela soma das partes (5 + 2 = 7)." },
+
+        { id: 31, disciplina: "Conhecimentos Técnicos", topico: "IBGE e Rede Nacional", enunciado: "Criado em 1936, o IBGE atua em todo o território brasileiro por meio de uma rede nacional permanente composta por", alternativas: ["26 Superintendências Estaduais e 566 Agências municipais.", "27 Superintendências Estaduais (26 nas capitais e 1 no DF) e 566 Agências municipais.", "27 Superintendências Estaduais e 5.569 Agências municipais.", "5 Superintendências Regionais e 566 Postos Censitários permanentes.", "27 Centros Estaduais de Qualidade e 645 Agências distritais."], gabarito: 1, comentario: "A rede permanente do IBGE conta com 27 SES (26 nas capitais e 1 no DF) e 566 Agências municipais (p. 5).", macete: "Rede permanente: 27 SES + 566 Agências." },
+        { id: 32, disciplina: "Conhecimentos Técnicos", topico: "Histórico dos Censos Agropecuários", enunciado: "Sobre o histórico dos Censos Agropecuários no Brasil, assinale a alternativa correta.", alternativas: ["O primeiro Censo Agropecuário brasileiro foi realizado em 1936, ano de fundação do IBGE.", "Entre 1940 e 1970, os Censos Agropecuários ocorreram a cada cinco anos.", "O Censo Agropecuário de 1990 foi realizado normalmente, seguido pelo de 1995.", "No século XXI, foram realizados dois Censos Agropecuários: em 2007 e em 2017.", "O 12º Censo Agropecuário terá coleta em 2026 com referência ao ano de 2025."], gabarito: 3, comentario: "1º em 1920; decenal de 1940–70; quinquenal em 75/80/85; 1996 (sem 1990); no séc. XXI: 2007 e 2017; 12º em 2027 ref. 2026.", macete: "Linha do tempo: 1920 → 40/50/60/70 → 75/80/85 → 1996 → 2007 → 2017 → 2027." },
+        { id: 33, disciplina: "Conhecimentos Técnicos", topico: "Conceitos: Agropecuário, Florestal e Aquícola", enunciado: "No 12º Censo Agropecuário, Florestal e Aquícola, a atividade aquícola refere-se à", alternativas: ["pesca extrativa exclusivamente em alto-mar com embarcações industriais.", "captação e distribuição de água para irrigação de lavouras permanentes.", "criação e multiplicação de plantas e animais cujo ciclo de vida natural ocorre total ou parcialmente em meio aquático.", "extração de madeira e frutos de matas nativas próximas a rios e lagos.", "criação de animais de pequeno porte em propriedades cortadas por córregos."], gabarito: 2, comentario: "Definição exata da apostila (p. 7): criação e multiplicação de plantas e animais cujo ciclo de vida em condições naturais se dá total ou parcialmente em meio aquático.", macete: "Aquícola = criação/multiplicação em meio aquático." },
+        { id: 34, disciplina: "Conhecimentos Técnicos", topico: "Concepção e Impactos (FAO e Pronaf)", enunciado: "A concepção do 12º Censo Agropecuário segue recomendações da FAO, e seus resultados permitem avaliar políticas públicas voltadas aos agricultores familiares, como o", alternativas: ["Pronaf.", "CNEFE.", "SIGC.", "MME.", "CNQ."], gabarito: 0, comentario: "O Pronaf (Programa Nacional de Fortalecimento da Agricultura Familiar) é citado expressamente na apostila (p. 10).", macete: "FAO = recomendações mundiais; Pronaf = política para agricultura familiar." },
+        { id: 35, disciplina: "Conhecimentos Técnicos", topico: "Estrutura Permanente vs. Temporária", enunciado: "Na estrutura organizacional censitária do 12º Censo Agropecuário, pertencem exclusivamente ao quadro temporário de servidores", alternativas: ["a Diretoria de Geociências (DGC) e a Diretoria de Pesquisas (DPE).", "as Superintendências Estaduais (SES) e a COAGRO.", "o Centro Nacional de Qualidade (CNQ), o Centro Estadual de Qualidade (CEQ) e os Postos Censitários.", "a Presidência do IBGE e as 566 Agências municipais.", "a COAGRO, as Agências municipais e os Postos Censitários."], gabarito: 2, comentario: "A estrutura temporária (~36 mil contratados) compreende CNQ, CEQ e Postos Censitários (p. 12–13).", macete: "Temporários = CNQ + CEQ + Postos Censitários." },
+        { id: 36, disciplina: "Conhecimentos Técnicos", topico: "Hierarquia no Posto Censitário", enunciado: "Nos Postos Censitários, o servidor responsável por gerir o posto e garantir a observância das instruções operacionais, técnicas e administrativas — tendo o ACR diretamente subordinado a ele — é o", alternativas: ["Agente Censitário Supervisor (ACS).", "Assistente Operacional Regional (AOR).", "Agente Censitário Administrativo (ACA).", "Analista Censitário Estadual.", "Agente Censitário de Informática (ACI)."], gabarito: 1, comentario: "O AOR gere o Posto Censitário; ACA e ACI apoiam o AOR; o ACR é subordinado ao AOR e gerencia os ACSs (p. 14–16).", macete: "Hierarquia do Posto: AOR → ACR → ACS → Recenseador." },
+        { id: 37, disciplina: "Conhecimentos Técnicos", topico: "Atribuições do ACS e do Recenseador", enunciado: "Durante a coleta de dados em campo, sempre que encontrar alguma dificuldade ou dúvida técnica, o Recenseador deve se reportar diretamente ao", alternativas: ["Analista Censitário Nacional no CNQ.", "Agente Censitário de Informática (ACI).", "Agente Censitário Supervisor (ACS).", "Diretor de Pesquisas na Sede.", "Agente Censitário Administrativo (ACA)."], gabarito: 2, comentario: "O ACS supervisiona, treina e presta assistência técnica permanente aos Recenseadores (p. 17–18).", macete: "Dúvida do Recenseador em campo = ACS." },
+        { id: 38, disciplina: "Conhecimentos Técnicos", topico: "Instrumentos — MME", enunciado: "Para identificar onde seu setor censitário se localiza no município e planejar os meios e vias de acesso até ele, o Recenseador deve consultar o instrumento fixado no posto de coleta denominado", alternativas: ["Descritivo do Setor.", "Manual do Recenseador.", "Mapa Municipal Estatístico (MME).", "Cadastro Nacional de Endereços (CNEFE).", "Sistema de Indicadores de Desempenho (SIGC)."], gabarito: 2, comentario: "O MME fica fixado no posto e mostra todos os setores do município e suas vias de acesso (p. 20).", macete: "MME = visão geral do município, fixado no posto para planejar a chegada ao setor." },
+        { id: 39, disciplina: "Conhecimentos Técnicos", topico: "DMC e Lista Prévia", enunciado: "No Dispositivo Móvel de Coleta (DMC), ao atualizar a lista prévia de endereços durante o trabalho em campo, o Recenseador deverá", alternativas: ["visitar apenas os endereços constantes na lista, ignorando novos estabelecimentos.", "confirmar os endereços presentes, incluir novos estabelecimentos encontrados e excluir os não encontrados.", "manter todos os endereços antigos mesmo quando não existirem mais no terreno.", "alterar os limites do setor sempre que encontrar um estabelecimento na vizinhança.", "excluir a lista prévia antes de iniciar a coleta e cadastrar tudo do zero."], gabarito: 1, comentario: "As 3 ações da atualização da lista prévia são: confirmar, incluir e excluir (p. 21).", macete: "Lista prévia: CONFIRMAR, INCLUIR e EXCLUIR." },
+        { id: 40, disciplina: "Conhecimentos Técnicos", topico: "Perímetro do Setor", enunciado: "Ao perceber que uma estrada usada como limite no descritivo sofreu desvio recente, gerando dúvida sobre o perímetro exato do setor, o Recenseador deve", alternativas: ["redesenhar o perímetro do setor no DMC para acompanhar o novo trajeto.", "invadir o setor vizinho para garantir que nenhum estabelecimento fique sem coleta.", "comunicar imediatamente à supervisão, pois não pode alterar o perímetro do setor em hipótese alguma.", "interromper a coleta de todo o setor e devolvê-lo ao posto sem registro.", "excluir os estabelecimentos próximos à estrada da lista prévia."], gabarito: 2, comentario: "Em caso de inconsistência nos limites, comunica-se imediatamente a supervisão; o recenseador não pode alterar o perímetro em hipótese alguma (p. 30).", macete: "O Recenseador NUNCA altera o perímetro do setor." },
+        { id: 41, disciplina: "Conhecimentos Técnicos", topico: "Descritivo — Setores a Serem Excluídos", enunciado: "No Descritivo do Setor Censitário, o item \"Setores a serem excluídos\" indica", alternativas: ["áreas onde o recenseador deve trabalhar apenas nos fins de semana.", "estabelecimentos que se recusaram a responder ao censo anterior.", "outros setores contidos dentro do perímetro do seu setor nos quais você não deve coletar.", "aglomerados rurais não setorizados que devem ser recenseados normalmente.", "estradas interditadas que exigem transporte fluvial."], gabarito: 2, comentario: "Setores a serem excluídos estão sob responsabilidade de outro recenseador e não devem ser coletados por você (p. 30).", macete: "Setor a ser excluído = NÃO coleta. Estrutura não setorizada = COLETA normalmente." },
+        { id: 42, disciplina: "Conhecimentos Técnicos", topico: "Limites — Linhas Secas", enunciado: "Na definição dos limites de um setor censitário rural, as retas que não estão materializadas no terreno — conectando pontos visíveis ou indicando distância fixa a partir de um rio — são chamadas de", alternativas: ["linhas secas.", "ramais secundários.", "marcos orbitais.", "eixos de drenagem.", "trilhas de acesso."], gabarito: 0, comentario: "Linhas secas são retas imaginárias não materializadas no terreno (p. 29).", macete: "Linha seca = reta imaginária não materializada no terreno." },
+        { id: 43, disciplina: "Conhecimentos Técnicos", topico: "Divisão Político-Administrativa", enunciado: "Segundo a divisão político-administrativa do Brasil (2025) apresentada na apostila, os Distritos", alternativas: ["possuem autonomia administrativa própria, independente da prefeitura.", "são criados por legislação municipal e subordinam-se ao governo municipal.", "são criados por lei federal e existem apenas nas grandes capitais.", "dividem os estados diretamente, sem vínculo com os municípios.", "totalizam exatamente 645 unidades em todo o território brasileiro."], gabarito: 1, comentario: "Distritos (10.744) são criados por lei municipal e não possuem autonomia administrativa. 645 é o total de subdistritos (p. 32–33).", macete: "5.569 Municípios (autônomos) | 10.744 Distritos (sem autonomia) | 645 Subdistritos." },
+        { id: 44, disciplina: "Conhecimentos Técnicos", topico: "Geocódigo", enunciado: "Na estrutura do geocódigo do setor censitário (ex.: 51 04104 05 00 0016), os elementos aparecem exatamente na seguinte ordem:", alternativas: ["Município, Estado, Distrito, Subdistrito e Setor.", "Estado, Município, Distrito, Subdistrito e Setor.", "Região, Estado, Município, Bairro e Setor.", "Estado, Distrito, Município, Setor e Subdistrito.", "Município, Distrito, Subdistrito, Setor e Estado."], gabarito: 1, comentario: "A ordem é do maior para o menor: Estado, Município, Distrito, Subdistrito e Setor (p. 34).", macete: "Geocódigo: UF (2) → Mun (5) → Dist (2) → Subdist (2) → Setor (4)." },
+        { id: 45, disciplina: "Conhecimentos Técnicos", topico: "Situação — Aglomerado Rural", enunciado: "Na classificação dos setores censitários por situação, o aglomerado rural caracteriza-se por domicílios agrupados normalmente distantes entre si", alternativas: ["mais de 100 metros e separados das cidades por menos de 500 metros.", "não mais que 50 metros e separados da franja das cidades e vilas por mais de 1 km.", "até 200 metros e localizados obrigatoriamente dentro de áreas urbanas.", "não mais que 1 km e sempre em áreas de loteamentos e condomínios.", "pelo menos 500 metros e sem presença de atividades agropecuárias."], gabarito: 1, comentario: "Aglomerado rural: domicílios distantes entre si <= 50 m e separados da franja de cidades/vilas por > 1 km (p. 36).", macete: "Aglomerado rural: <= 50 m entre casas e > 1 km da cidade." },
+        { id: 46, disciplina: "Conhecimentos Técnicos", topico: "Tipos de Setores Censitários", enunciado: "Sobre os tipos especiais de setores censitários apresentados na apostila, assinale a alternativa correta.", alternativas: ["Agrupamento Indígena e Agrupamento Quilombola exigem 50 ou mais indivíduos residentes.", "Agrovila é um setor censitário com mais de 50 domicílios associados a Projetos de Assentamento.", "ILPI substituiu o termo orfanato e IACA substituiu o termo asilo.", "Unidade Prisional exige no mínimo 15 presos temporários no local.", "Setor com Baixo Patamar Domiciliar é aquele que possui mais de 100 domicílios."], gabarito: 1, comentario: "Agrovila: > 50 domicílios ligados a Projetos de Assentamento. Indígena/Quilombola: >= 15 indivíduos. ILPI = Idosos; IACA = Crianças/Adolescentes (p. 37–38).", macete: "Indígena/Quilombola = 15+; Demais tipos especiais = 50." },
+        { id: 47, disciplina: "Conhecimentos Técnicos", topico: "PCTs e Multiplicidade de Identidades", enunciado: "Ao entrevistar um produtor que se declara pertencente a mais de uma comunidade tradicional, o Recenseador deve", alternativas: ["pedir que o informante escolha apenas uma identidade principal.", "registrar a declaração do próprio informante sem questionamentos, julgamentos ou correções.", "consultar vizinhos para confirmar qual identidade é a mais aceita.", "registrar a identidade com base exclusivamente na aparência física.", "deixar o campo em branco e solicitar autorização judicial."], gabarito: 1, comentario: "O pertencimento étnico é autodeclaratório e admite multiplicidade de identidades (p. 40).", macete: "PCTs = autodeclaração + multiplicidade permitida + zero julgamento." },
+        { id: 48, disciplina: "Conhecimentos Técnicos", topico: "AIOs e Convenção 169 da OIT", enunciado: "Sobre as Áreas de Interesse Operacional (AIOs) e o acesso aos setores de PCTs, assinale a alternativa correta.", alternativas: ["As AIOs coincidem exatamente com os limites de um único setor censitário.", "A consulta prévia às lideranças comunitárias é facultativa e dispensa respaldo internacional.", "As AIOs são independentes da setorização, podendo ser menores ou maiores que um setor, e carregam perguntas específicas no DMC.", "Em Terras Indígenas, 100% dos moradores falam português, dispensando guia-intérprete.", "O guia-intérprete é indicado exclusivamente pela prefeitura municipal."], gabarito: 2, comentario: "AIOs são independentes da setorização e acionam perguntas específicas no DMC. Consulta prévia: Convenção 169 da OIT; 67,1% falam português; apoio FUNAI/SESAI (p. 41–42).", macete: "AIO = independente do setor + perguntas automáticas no DMC." },
+        { id: 49, disciplina: "Conhecimentos Técnicos", topico: "Endereço CNEFE e Sigilo", enunciado: "Seguindo o padrão do CNEFE e o sigilo estatístico, assinale o ponto de referência adequado para um estabelecimento rural sem número.", alternativas: ["Casa do Sr. José da Silva, após a ponte.", "Ao lado do sítio da Dona Maria Oliveira.", "Primeira propriedade após a ponte do Rio Pedra Linda.", "Em frente à moradia do filho do vereador local.", "Próximo ao curral do fazendeiro Pedro Souza."], gabarito: 2, comentario: "É proibido identificar pessoas nos componentes do endereço, pois fere o sigilo estatístico (p. 47).", macete: "NUNCA coloque nome de pessoas no endereço ou ponto de referência." },
+        { id: 50, disciplina: "Conhecimentos Técnicos", topico: "Endereço — Modificador e Complemento", enunciado: "No endereço \"Rodovia BR-230, 58 KM, lote 9\", os elementos \"KM\" e \"lote 9\" correspondem, respectivamente, a", alternativas: ["localidade e ponto de referência.", "modificador e complemento.", "complemento e modificador.", "logradouro e localidade.", "número e CEP."], gabarito: 1, comentario: "58 = Número; KM = Modificador; lote 9 = Complemento (p. 46).", macete: "Modificador acompanha o número (B, KM); Complemento diferencia unidades (lote, casa, gleba)." },
+        { id: 51, disciplina: "Conhecimentos Técnicos", topico: "Coordenadas Geográficas", enunciado: "Sobre a captura de coordenadas geográficas em áreas rurais no 12º Censo Agropecuário, é correto afirmar que", alternativas: ["a latitude varia de 0° a 180° e mede o afastamento do Meridiano de Greenwich.", "a captura em áreas rurais deve ser feita manualmente, preferencialmente na entrada da sede do estabelecimento.", "o uso do GPS integrado ao DMC dispensa completamente o mapa em papel.", "valores negativos de latitude indicam que o ponto está ao norte da Linha do Equador.", "a longitude é expressa por linhas horizontais que variam de 0° a 90°."], gabarito: 1, comentario: "Captura rural = manual na entrada da sede. Latitude = horizontal (0°–90°, N+/S-); Longitude = vertical (0°–180°, L+/O-) (p. 48–50).", macete: "Captura rural = manual na entrada da sede. Nunca confie só no GPS." },
+        { id: 52, disciplina: "Conhecimentos Técnicos", topico: "Data e Período de Referência", enunciado: "No 12º Censo Agropecuário (coleta em 2027), a data de referência e o período de referência são, respectivamente,", alternativas: ["01/01/2027 e 01/01/2027 a 31/12/2027.", "31/12/2026 e 01/01/2026 a 31/12/2026.", "31/12/2025 e 01/01/2026 a 31/12/2026.", "01/01/2026 e 01/01/2026 a 31/12/2026.", "31/12/2026 e 01/07/2026 a 31/12/2026."], gabarito: 1, comentario: "Data de referência = 31/12/2026; Período de referência = 01/01/2026 a 31/12/2026 (p. 51).", macete: "Coleta 2027 | Data: 31/12/2026 | Período: todo o ano de 2026." },
+        { id: 53, disciplina: "Conhecimentos Técnicos", topico: "Unidade Recenseável vs. Lazer", enunciado: "Ao chegar a uma chácara rural com pequeno pomar e algumas galinhas, como o Recenseador deve definir se o local é uma unidade recenseável?", alternativas: ["Observando por cima da cerca se o tamanho do pomar justifica a entrevista.", "Recenseando automaticamente qualquer chácara com mais de cinco árvores frutíferas.", "Perguntando ao responsável e deixando que a classificação seja definida pelo questionário de abordagem inicial.", "Descartando o local imediatamente se o produtor não possuir CNPJ.", "Coletando apenas se toda a produção for vendida em supermercados."], gabarito: 2, comentario: "A classificação é feita pelo questionário de abordagem inicial, nunca por decisão visual pela cerca (p. 53).", macete: "Quem define se é recenseável é o questionário de abordagem inicial." },
+        { id: 54, disciplina: "Conhecimentos Técnicos", topico: "Locais e Atividades Excluídos", enunciado: "Qual dos locais ou atividades abaixo deve ser excluído da coleta do 12º Censo Agropecuário?", alternativas: ["Cultivo comercial de verduras em hidroponia em área urbana.", "Criação de abelhas para venda de mel em propriedade pequena.", "Estação experimental zootécnica e criação de animais para produção de vacinas.", "Pesque-pague que realiza criação e engorda de peixes no próprio local.", "Exploração de castanha-do-brasil em mata nativa para venda."], gabarito: 2, comentario: "Animais de laboratório/vacinas, estações experimentais, hortos, hotéis-fazenda, conventos, hospitais, escolas profissionalizantes e prisões são excluídos (p. 54–55).", macete: "Excluídos: cães/gatos/pássaros, laboratório/vacinas, hotéis-fazenda, estações experimentais, prisões." },
+        { id: 55, disciplina: "Conhecimentos Técnicos", topico: "Produtores sem Área e Comodato", enunciado: "Em 2026, o Sr. Lucas produziu feijão em terras em comodato, mas em 31/12/2026 não estava mais na posse da área. Se o Recenseador o localizar, deverá", alternativas: ["não aplicar o questionário, pois ele não estava na terra na data de referência.", "coletar as informações referentes à produção e marcá-lo no quadro específico de produtor sem área.", "registrar toda a produção de feijão em nome do proprietário da terra.", "desconsiderar o caso, pois terras em comodato não são investigadas.", "aguardar que ele compre uma terra própria para realizar a entrevista."], gabarito: 1, comentario: "Produtor que produziu no período de referência e saiu antes da data de referência é recenseado como produtor sem área (p. 57–58).", macete: "Produziu em 2026 e saiu antes de 31/12/2026 = Produtor sem área." },
+        { id: 56, disciplina: "Conhecimentos Técnicos", topico: "Confinamento de Gado (Boitel)", enunciado: "Uma unidade especializada em confinamento de gado (boitel) será considerada estabelecimento agropecuário somente se", alternativas: ["abrigar mais de 50 cabeças de gado de terceiros na data de referência.", "possuir animais próprios ou desenvolver outra atividade agropecuária.", "estiver localizada em área rural de ocupação dispersa.", "for administrada por uma empresa com registro industrial.", "cobrar diária fixa por animal confinado."], gabarito: 1, comentario: "O boitel só é estabelecimento se tiver animais próprios ou outra atividade agropecuária; animais de terceiros contam nos proprietários (p. 59).", macete: "Boitel: só recenseia se tiver animais próprios ou outra atividade agro." },
+        { id: 57, disciplina: "Conhecimentos Técnicos", topico: "Sede vs. Maior Parte das Terras", enunciado: "Uma fazenda estende-se continuamente por dois municípios (X e Y). Não existe sede na propriedade, mas 70% de suas terras ficam no Município Y. Nesse caso, o estabelecimento será recenseado", alternativas: ["metade no Município X e metade no Município Y, com dois questionários.", "no Município X, por ordem alfabética do geocódigo.", "no Município Y, onde está localizada a maior parte de suas terras.", "em ambos os municípios, duplicando o rebanho.", "apenas após o produtor construir uma sede administrativa."], gabarito: 2, comentario: "Critério de desempate: onde está a Sede; na ausência de Sede, onde está a maior parte das terras (p. 61).", macete: "1º critério = Sede | 2º critério (sem sede) = Maior parte das terras." },
+        { id: 58, disciplina: "Conhecimentos Técnicos", topico: "Áreas Não Contínuas (4 Condições)", enunciado: "Para que duas áreas não contínuas exploradas pelo mesmo produtor sejam consideradas um único estabelecimento, devem atender simultaneamente a quatro condições, EXCETO", alternativas: ["estar situadas no mesmo município.", "utilizar os mesmos recursos técnicos (máquinas, implementos, animais de trabalho).", "utilizar os mesmos recursos humanos (o mesmo pessoal).", "estar subordinadas a uma única administração.", "possuir exatamente o mesmo tipo de posse da terra (ambas próprias)."], gabarito: 4, comentario: "As 4 condições são: mesmo município, mesmos recursos técnicos, mesmos recursos humanos e administração única. A posse pode variar (p. 61–63).", macete: "4 condições: Mesmo Município + Rec. Técnicos + Rec. Humanos + Única Administração." },
+        { id: 59, disciplina: "Conhecimentos Técnicos", topico: "Sucessão, Partilha e Litígio", enunciado: "Um estabelecimento em fase de partilha tem três herdeiros, e cada herdeiro ocupa e explora separadamente uma parte do terreno. Nesse caso, o Recenseador deve", alternativas: ["preencher apenas um questionário em nome do falecido.", "considerar cada parte ocupada por cada herdeiro como um estabelecimento diferente.", "aguardar o fim do processo judicial sem realizar a coleta.", "recensear apenas a maior das três partes.", "classificar os três herdeiros como produtores sem área."], gabarito: 1, comentario: "Na partilha: consenso = 1 estabelecimento; cada herdeiro ocupando uma parte = estabelecimentos diferentes (p. 65).", macete: "Partilha: Consenso = 1 | Cada herdeiro na sua parte = separados | Litígio = responsável econômico." },
+        { id: 60, disciplina: "Conhecimentos Técnicos", topico: "Estabelecimento Sem Produção", enunciado: "Um estabelecimento novo plantou mudas de café ainda em idade não produtiva, não tendo colhido nada em 2026. De acordo com o IBGE, esse estabelecimento", alternativas: ["não deve ser recenseado, pois não gerou renda no período de referência.", "deve ser recenseado normalmente, registrando no campo Observações do DMC o motivo da ausência de produção.", "só será recenseado se o produtor também criar gado leiteiro.", "deve ser excluído da lista prévia até o próximo censo.", "deve ser classificado como unidade de lazer e passatempo."], gabarito: 1, comentario: "Estabelecimentos novos (pés novos) ou com perda climática devem ser recenseados, anotando-se o motivo em Observações do DMC (p. 65–66).", macete: "Sem produção por pés novos ou perda climática = RECENSEIA + anota em Observações no DMC." }
+      ]
+    });
+
+    function loadExternalScriptSilently(src) {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onerror = function() {
+        if (s.parentNode) s.parentNode.removeChild(s);
+      };
+      document.body.appendChild(s);
+    }
+
+    function autoLoadSimuladosFolder() {
+      if (location.protocol === "blob:" || location.protocol === "data:") return;
+
+      const loadedSet = new Set();
+      const enqueue = (src) => {
+        if (loadedSet.has(src)) return;
+        loadedSet.add(src);
+        loadExternalScriptSilently(src);
+      };
+
+      fetch("simulados/manifest.json", { cache: "no-store" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(manifest => {
+          if (manifest && Array.isArray(manifest.files)) {
+            manifest.files.forEach(f => enqueue(f.startsWith("simulados/") ? f : `simulados/${f}`));
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          for (let i = 2; i <= 60; i++) {
+            const num = String(i).padStart(2, "0");
+            if (!window.APROVE_BANK[i]) {
+              enqueue(`simulados/sim${num}.js`);
+            }
+          }
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      window._aproveReady = true;
+      Object.keys(window.APROVE_BANK).forEach(k => window.onBankUpdated(Number(k)));
+      updateErrorBadge();
+      renderHome();
+      autoLoadSimuladosFolder();
+    });
+  </script>
+</body>
+</html>
